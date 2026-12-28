@@ -108,7 +108,7 @@ lucascell/
 
 - [ ] Ativar o GitHub Pages e apontar o DNS do domínio
 - [ ] Confirmar com a loja: endereço de Jardim Camburi, prazo, garantia, busca e entrega, horário e pagamento
-- [ ] Cadastrar no painel o WhatsApp, o horário e as fotos de Jardim Carapina
+- [ ] Cadastrar no painel o WhatsApp e o horário de Jardim Carapina
 - [ ] Incluir as avaliações reais do Google
 - [ ] Trocar a logo e as fotos pelas originais em alta qualidade
 
