@@ -67,18 +67,19 @@ O conteúdo é editado em **lucascell.com.br/admin** (sem botão no site), pelo 
 | Textos | Títulos e textos da página e o Instagram |
 | Serviços, Acessórios, Dúvidas, Fotos | Itens, descrições, fotos e ordem |
 | Versões | As últimas 20 publicações, para voltar atrás |
-| Acesso | Trocar a própria senha e gerar um novo link para o outro administrador |
+| Acesso | Trocar a própria senha; os principais também criam, removem e geram links para outros usuários |
 
 | Acesso | Como funciona |
 |---|---|
-| Administradores | `admin01` e `iranlopes`, com as mesmas permissões |
+| Administradores principais | `admin01` e `iranlopes`: editam o site e gerenciam os usuários (até 20) |
+| Outros usuários | Criados pelos principais: editam e publicam o site, sem mexer nos acessos |
 | Primeiro acesso | Link de uso único, sem senha, válido por 7 dias: a pessoa cria a senha ao entrar |
 | Depois | Usuário e senha; 8 erros bloqueiam por 10 minutos; a sessão dura 7 dias |
 
 | Onde fica | O quê |
 |---|---|
 | `conteudo.js` | Conteúdo padrão (vale até a primeira publicação no painel e se o banco estiver fora do ar) |
-| Banco da BK, tabelas `lc_*` | Conteúdo publicado, versões, fotos e administradores (`supabase/001_painel.sql`) |
+| Banco da BK, tabelas `lc_*` | Conteúdo publicado, versões, fotos e administradores (`supabase/001_painel.sql` e `002_usuarios.sql`) |
 | `index.html` | Prévia do link do WhatsApp (tags `og:`), que não é editada pelo painel |
 
 ## 5. Estrutura do repositório
