@@ -1,4 +1,4 @@
-# Proteções enviadas ao navegador pelo Cloudflare Pages.
+# Proteções enviadas ao navegador pelo Cloudflare.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://nmrxdymgxqlgrgeizgso.supabase.co; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'none'; form-action 'self'
   Strict-Transport-Security: max-age=31536000

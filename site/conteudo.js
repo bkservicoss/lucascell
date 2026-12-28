@@ -56,7 +56,7 @@ const LC_PADRAO = {
 const lcJunta = d => ({ textos: { ...LC_PADRAO.textos, ...d?.textos }, fotos: { ...LC_PADRAO.fotos, ...d?.fotos },
   ...Object.fromEntries(['lojas', 'servicos', 'acessorios', 'duvidas'].map(k => [k, structuredClone(Array.isArray(d?.[k]) ? d[k] : LC_PADRAO[k])])) });
 async function lcApi(funcao, dados = {}) {
-  const r = await fetch(`${LC_URL}/rest/v1/rpc/${funcao}`, { method: 'POST', headers: { apikey: LC_CHAVE, 'Content-Type': 'application/json' }, body: JSON.stringify(dados), signal: AbortSignal.timeout(20000) });
+  const r = await fetch(`${LC_URL}/rest/v1/rpc/${funcao}`, { method: 'POST', headers: { apikey: LC_CHAVE, 'Content-Type': 'application/json', 'Content-Profile': 'public' }, body: JSON.stringify(dados), signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error('Sem resposta do servidor. Tente de novo.');
   const t = await r.text(); return t ? JSON.parse(t) : null;
 }

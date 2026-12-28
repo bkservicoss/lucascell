@@ -1,11 +1,11 @@
 <p align="center"><img src="logo-lucascell.png" alt="LucasCell" width="420"></p>
 
 <p align="center"><strong>LucasCell: site da assistência técnica de celulares e tablets de Jardim Camburi e Jardim Carapina.</strong><br>
-HTML, CSS e JavaScript puros · Cloudflare Pages</p>
+HTML, CSS e JavaScript puros · Cloudflare</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/site-em%20publica%C3%A7%C3%A3o-19B9F5" alt="site em publicação">
-  <img src="https://img.shields.io/badge/Cloudflare-Pages-2E3192" alt="Cloudflare Pages">
+  <img src="https://img.shields.io/badge/hospedagem-Cloudflare-2E3192" alt="hospedagem Cloudflare">
   <img src="https://img.shields.io/badge/uso-privado-1B1D63" alt="uso privado">
 </p>
 
@@ -95,6 +95,7 @@ lucascell/
 │   ├── favicon.ico       ícone da aba (as duas ferramentas da logo)
 │   ├── assets/           ícones, prévia do link e fonte Montserrat
 │   └── img/              logo e fotos da loja
+├── wrangler.jsonc        diz ao Cloudflare o que publicar
 ├── supabase/             SQL das tabelas e funções lc_*
 ├── logo-lucascell.png    logo deste README
 ├── CLAUDE.md             instruções do projeto
@@ -112,7 +113,7 @@ lucascell/
 
 ## 7. Pendências
 
-- [ ] Conectar o repositório ao Cloudflare Pages (pasta `site`, sem comando de build)
+- [x] Conectar o repositório ao Cloudflare (Workers, arquivos estáticos da pasta `site`)
 - [ ] Trocar os servidores DNS do domínio no Registro.br pelos do Cloudflare
 - [ ] Desligar o GitHub Pages e deixar o repositório privado
 - [ ] Incluir as avaliações reais do Google

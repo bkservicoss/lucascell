@@ -1,0 +1,6 @@
+{
+  // Publicação no Cloudflare: só a pasta site vai para o ar.
+  "name": "lucascell",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./site", "not_found_handling": "404-page" }
+}

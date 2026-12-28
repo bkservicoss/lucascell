@@ -19,7 +19,7 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - `_headers`: proteções do navegador. Se a página passar a carregar algo de outro endereço, liberar ali. `404.html`: página não encontrada.
 
 ## Como publicar
-- Cloudflare Pages, conectado a este repositório: branch `main`, pasta de saída `site`, sem comando de build. Cada commit na `main` publica. O repositório deve ficar privado.
+- Cloudflare (Workers com arquivos estáticos, projeto `lucascell`), conectado a este repositório: branch `main`. O `wrangler.jsonc` publica só a pasta `site`. Cada commit na `main` publica. O repositório deve ficar privado.
 - **O dono aprova antes:** nada vai para a `main` sem o "aprovado" dele no rascunho.
   1. Fazer a mudança na branch `rascunho` e enviar a branch.
   2. Atualizar o rascunho do Claude (https://claude.ai/artifact/EUfq7Rev3NAAD9XyRYhPfC) com a mesma versão e dizer o que mudou.
@@ -31,7 +31,7 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - **Painel sem botão no site:** o acesso é só por `/admin`. Administradores principais `admin01` e `iranlopes` (mesmas permissões): só eles criam, removem e geram links para outros usuários, que editam o site mas não mexem nos acessos. Primeiro acesso por link de uso único.
 - **Lojas:** cada uma tem o próprio WhatsApp. Jardim Carapina é a prioritária (primeira da lista). Nunca mandar o cliente de uma loja para o número da outra.
 - Texto novo no site: criar a chave em `LC_PADRAO.textos`, o `data-t` no `index.html` e o rótulo em `ROT` no painel. Tudo que vem do banco passa por `lcEsc` ou `textContent`.
-- Tabelas `lc_*` com RLS e sem acesso direto; mudança no banco vira novo arquivo em `supabase/`.
+- Tabelas `lc_*` com RLS e sem acesso direto; mudança no banco vira novo arquivo em `supabase/`. As chamadas levam `Content-Profile: public`, porque esse não é o esquema padrão da API.
 - **Link para a BK:** a barra superior leva **"BK Serviços ↗"** para `https://bkservicoss.com.br/`, com `target="_blank" rel="noopener"`, no computador e no celular.
 - **Link de divulgação para WhatsApp:** tags `og:`/`twitter:` escritas no `index.html`, com imagem 1200 × 630 de endereço completo. A edição pela Área da Equipe ainda não foi incluída, por escolha do dono.
 - **Só publicar o que a loja confirmou.** Confirmados pelo dono em 28/12/2026: conserto em até 40 min, 3 meses de garantia, busca e entrega com taxa, segunda a sábado das 9h às 18h, Pix, dinheiro e cartão (com parcelamento). Avaliações do Google e atendimento 24 horas seguem fora. Não inventar depoimentos nem números.
