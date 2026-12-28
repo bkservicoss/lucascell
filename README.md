@@ -40,7 +40,7 @@ HTML, CSS e JavaScript puros · GitHub Pages</p>
 | Página inicial | Pronta |
 | Prévia do link (tags `og:`/`twitter:` e `assets/og-lucascell.jpg`) | Pronta |
 | Link **BK Serviços ↗** na barra (computador e celular) | Pronto |
-| Área do Administrador (`/admin`) | Código pronto; funciona depois de rodar `supabase/001_painel.sql` no banco da BK |
+| Área do Administrador (`/admin`) | Pronta; tabelas criadas no banco da BK em 28/12/2026 |
 | Domínio | Contratado; falta conferir o DNS |
 | Edição da prévia pela Área da Equipe | Não incluída por enquanto |
 
