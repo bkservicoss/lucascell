@@ -5,6 +5,8 @@ const LC_PADRAO = {
   textos: {
     hero_titulo: 'Seu celular quebrou? A gente conserta.',
     hero_texto: 'Manutenção de celulares e tablets em Jardim Carapina e Jardim Camburi.',
+    selo1_titulo: 'Até 40 min', selo1_texto: 'para consertar*', selo2_titulo: '3 meses', selo2_texto: 'de garantia', selo3_titulo: 'Busca e entrega', selo3_texto: 'com taxa a consultar',
+    hero_nota: '*O prazo pode mudar conforme o modelo e a peça.',
     serv_titulo: 'O que aconteceu com o seu celular?',
     serv_texto: 'Toque no problema para levar ao pedido de orçamento.',
     serv_mais: 'Também fazemos recondicionamento de tela original, troca de vidro, tampa traseira e carcaça.',
@@ -26,8 +28,8 @@ const LC_PADRAO = {
     instagram: 'lucas.cell__',
   },
   lojas: [ // a primeira é a prioritária
-    { id: 'carapina', nome: 'Jardim Carapina', endereco: 'Av. Porto Seguro, 207', cidade: 'Serra, ES', referencia: 'Em frente ao Banesfácil', whatsapp: '27996217117', horario: '', info: '', fotos: ['img/fachada-carapina.jpg'] },
-    { id: 'camburi', nome: 'Jardim Camburi', endereco: 'Av. Judith Leão Castello Ribeiro, 320, Loja 2', cidade: 'Vitória, ES, 29090-720', referencia: '', whatsapp: '27997783892', horario: '', info: '', fotos: ['img/fachada-camburi.jpg'] },
+    { id: 'carapina', nome: 'Jardim Carapina', endereco: 'Av. Porto Seguro, 207', cidade: 'Serra, ES', referencia: 'Em frente ao Banesfácil', whatsapp: '27996217117', horario: 'Segunda a sábado, 9h às 18h', info: '', fotos: ['img/fachada-carapina.jpg'] },
+    { id: 'camburi', nome: 'Jardim Camburi', endereco: 'Av. Judith Leão Castello Ribeiro, 320, Loja 2', cidade: 'Vitória, ES, 29090-720', referencia: '', whatsapp: '27997783892', horario: 'Segunda a sábado, 9h às 18h', info: '', fotos: ['img/fachada-camburi.jpg'] },
   ],
   servicos: [
     { titulo: 'Tela quebrada', texto: 'Vidro trincado, mancha ou toque falhando.', servico: 'Troca de tela', foto: 'img/tela.jpg' },
@@ -43,6 +45,10 @@ const LC_PADRAO = {
   duvidas: [
     { pergunta: 'Quais serviços vocês fazem?', resposta: 'Troca de tela, vidro, bateria, conector de carga, tampa traseira e carcaça, além de recondicionamento de tela original e conserto de tablets.' },
     { pergunta: 'Quais marcas vocês atendem?', resposta: 'Apple, Samsung, Xiaomi, Motorola, LG, Asus e Sony.' },
+    { pergunta: 'Quanto tempo demora o conserto?', resposta: 'Até 40 minutos. O prazo pode mudar conforme o modelo e a peça: mande o modelo no WhatsApp para confirmar.' },
+    { pergunta: 'Qual é a garantia?', resposta: 'São 3 meses de garantia.' },
+    { pergunta: 'Como posso pagar?', resposta: 'Pix, dinheiro e cartão de débito ou crédito, com parcelamento no cartão.' },
+    { pergunta: 'Vocês buscam o aparelho?', resposta: 'Sim, buscamos e entregamos. Consulte a taxa no WhatsApp da loja.' },
     { pergunta: 'Qual a diferença entre tela incell e OLED?', resposta: 'A incell custa menos, mas tem cores menos vivas e toque menos sensível. A OLED fica mais próxima da original em cor e toque.' },
   ],
   fotos: { bancada1: 'img/bancada.jpg', bancada2: 'img/placa.jpg', usados: 'img/usados.jpg' },

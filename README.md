@@ -109,8 +109,6 @@ lucascell/
 ## 7. Pendências
 
 - [ ] Ativar o GitHub Pages e apontar o DNS do domínio
-- [ ] Confirmar com a loja: endereço de Jardim Camburi, prazo, garantia, busca e entrega, horário e pagamento
-- [ ] Cadastrar no painel o horário das duas lojas
 - [ ] Incluir as avaliações reais do Google
 - [ ] Trocar a logo e as fotos pelas originais em alta qualidade
 
