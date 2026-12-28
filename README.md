@@ -59,7 +59,7 @@ HTML, CSS e JavaScript puros · GitHub Pages</p>
 
 ## 4. Configuração
 
-O conteúdo é editado em **lucascell.com.br/admin** (sem botão no site), pelo celular ou pelo computador.
+O conteúdo é editado em **lucascell.com.br/admin** (sem botão no site). O painel foi pensado primeiro para o celular, com menu embaixo, e no computador mostra a prévia do site ao lado.
 
 | Área do painel | O que muda |
 |---|---|
