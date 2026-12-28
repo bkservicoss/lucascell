@@ -63,7 +63,7 @@ O conteúdo é editado em **lucascell.com.br/admin** (sem botão no site), pelo 
 
 | Área do painel | O que muda |
 |---|---|
-| Lojas | Nome, WhatsApp, endereço, horário, mais informações, até 8 fotos e a ordem (a primeira é a prioritária no orçamento) |
+| Lojas | Nome, WhatsApp, endereço, horário, mais informações, até 8 fotos (trocar, adicionar, tirar e mudar a ordem) e a ordem das lojas (a primeira é a prioritária no orçamento) |
 | Textos | Títulos e textos da página e o Instagram |
 | Serviços, Acessórios, Dúvidas, Fotos | Itens, descrições, fotos e ordem |
 | Versões | As últimas 20 publicações, para voltar atrás |
