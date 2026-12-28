@@ -27,7 +27,7 @@ const LC_PADRAO = {
   },
   lojas: [ // a primeira é a prioritária
     { id: 'carapina', nome: 'Jardim Carapina', endereco: 'Av. Porto Seguro, 207', cidade: 'Serra, ES', referencia: 'Em frente ao Banesfácil', whatsapp: '27996217117', horario: '', info: '', fotos: ['img/fachada-carapina.jpg'] },
-    { id: 'camburi', nome: 'Jardim Camburi', endereco: 'Av. Judith Leão Castello Ribeiro, 320, Loja 2', cidade: 'Vitória, ES, 29090-720', referencia: '', whatsapp: '27997783892', horario: '', info: '', fotos: ['img/fachada.jpg'] },
+    { id: 'camburi', nome: 'Jardim Camburi', endereco: 'Av. Judith Leão Castello Ribeiro, 320, Loja 2', cidade: 'Vitória, ES, 29090-720', referencia: '', whatsapp: '27997783892', horario: '', info: '', fotos: ['img/fachada-camburi.jpg'] },
   ],
   servicos: [
     { titulo: 'Tela quebrada', texto: 'Vidro trincado, mancha ou toque falhando.', servico: 'Troca de tela', foto: 'img/tela.jpg' },
