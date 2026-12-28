@@ -8,17 +8,18 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - Prefere passo a passo curto, com o caminho exato dos menus, e decisões em checklist com opções clicáveis.
 
 ## Mapa
+- **Só a pasta `site/` é publicada.** Os caminhos abaixo são dentro dela, menos `supabase/` e `logo-lucascell.png` (logo do README).
 - `index.html`: página do site. Textos editáveis têm `data-t="chave"`; listas são montadas por `monta()`.
 - `conteudo.js`: `LC_PADRAO` (conteúdo padrão), `lcApi` (funções do banco), fotos e telefone. Usado pelo site e pelo painel.
 - `admin/index.html`: Área do Administrador, pensada primeiro para celular. Menu embaixo no celular e lateral no computador. A prévia é o próprio site num quadro chamado `lcprevia`, que recebe o conteúdo por `postMessage`. O que não foi publicado fica guardado no aparelho.
 - `supabase/001_painel.sql` e `002_usuarios.sql`: tabelas e funções `lc_*` no banco da BK (projeto `nmrxdymgxqlgrgeizgso`, esquema `public`).
-- `assets/`: logo do README, `favicon.png`, `icone-180.png`, `og-lucascell.jpg` (prévia 1200 × 630) e `montserrat.woff2`.
+- `assets/`: `favicon.png`, `icone-180.png`, `og-lucascell.jpg` (prévia 1200 × 630) e `montserrat.woff2`.
 - `favicon.ico`: ícone da aba, só com as duas ferramentas da logo (chave de fenda e ferro de solda). Ao trocar, aumentar o `?v=` no `index.html` e no `admin/index.html`.
 - `img/`: `logo.png` (branca, fundo transparente) e fotos da loja.
-- `CNAME`: domínio (não apagar). `.nojekyll`: publica os arquivos como estão.
+- `_headers`: proteções do navegador. Se a página passar a carregar algo de outro endereço, liberar ali. `404.html`: página não encontrada.
 
 ## Como publicar
-- GitHub Pages pela branch `main`, pasta raiz. Não há compilação nem workflow: cada commit na `main` publica.
+- Cloudflare Pages, conectado a este repositório: branch `main`, pasta de saída `site`, sem comando de build. Cada commit na `main` publica. O repositório deve ficar privado.
 - **O dono aprova antes:** nada vai para a `main` sem o "aprovado" dele no rascunho.
   1. Fazer a mudança na branch `rascunho` e enviar a branch.
   2. Atualizar o rascunho do Claude (https://claude.ai/artifact/EUfq7Rev3NAAD9XyRYhPfC) com a mesma versão e dizer o que mudou.
@@ -44,7 +45,7 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - Logo do Instagram (chave de fenda e ferro de solda). Não esticar nem redesenhar.
 
 ## Segurança
-- Repositório público: nunca versionar tokens, chaves ou `.env`. Se o dono colar um token no chat, não usar e orientar a gerar outro e salvar nos Secrets.
+- Mesmo com o repositório privado, nunca versionar tokens, chaves ou `.env`. Se o dono colar um token no chat, não usar e orientar a gerar outro e salvar nos Secrets.
 
 ## README
 - Manter o padrão BK (logo, selos, Sumário, tabelas, estrutura, pendências e rodapé) e atualizar a cada mudança.

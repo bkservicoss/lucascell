@@ -1,11 +1,11 @@
-<p align="center"><img src="assets/logo-lucascell.png" alt="LucasCell" width="420"></p>
+<p align="center"><img src="logo-lucascell.png" alt="LucasCell" width="420"></p>
 
 <p align="center"><strong>LucasCell: site da assistência técnica de celulares e tablets de Jardim Camburi e Jardim Carapina.</strong><br>
-HTML, CSS e JavaScript puros · GitHub Pages</p>
+HTML, CSS e JavaScript puros · Cloudflare Pages</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/site-em%20publica%C3%A7%C3%A3o-19B9F5" alt="site em publicação">
-  <img src="https://img.shields.io/badge/GitHub-Pages-2E3192" alt="GitHub Pages">
+  <img src="https://img.shields.io/badge/Cloudflare-Pages-2E3192" alt="Cloudflare Pages">
   <img src="https://img.shields.io/badge/uso-privado-1B1D63" alt="uso privado">
 </p>
 
@@ -38,7 +38,7 @@ HTML, CSS e JavaScript puros · GitHub Pages</p>
 | Parte | Estado |
 |---|---|
 | Página inicial | Pronta |
-| Prévia do link (tags `og:`/`twitter:` e `assets/og-lucascell.jpg`) | Pronta |
+| Prévia do link (tags `og:`/`twitter:` e `site/assets/og-lucascell.jpg`) | Pronta |
 | Link **BK Serviços ↗** na barra (computador e celular) | Pronto |
 | Área do Administrador (`/admin`) | Pronta; tabelas criadas no banco da BK em 28/12/2026 |
 | Domínio | Contratado; falta conferir o DNS |
@@ -78,37 +78,43 @@ O conteúdo é editado em **lucascell.com.br/admin** (sem botão no site). O pai
 
 | Onde fica | O quê |
 |---|---|
-| `conteudo.js` | Conteúdo padrão (vale até a primeira publicação no painel e se o banco estiver fora do ar) |
+| `site/conteudo.js` | Conteúdo padrão (vale até a primeira publicação no painel e se o banco estiver fora do ar) |
 | Banco da BK, tabelas `lc_*` | Conteúdo publicado, versões, fotos e administradores (`supabase/001_painel.sql` e `002_usuarios.sql`) |
-| `index.html` | Prévia do link do WhatsApp (tags `og:`), que não é editada pelo painel |
+| `site/index.html` | Prévia do link do WhatsApp (tags `og:`), que não é editada pelo painel |
 
 ## 5. Estrutura do repositório
 
 ```
 lucascell/
-├── index.html      página do site
-├── conteudo.js     conteúdo padrão e ligação com o banco
-├── admin/          Área do Administrador
-├── supabase/       SQL das tabelas e funções lc_*
-├── favicon.ico     ícone da aba (as duas ferramentas da logo)
-├── assets/         logo, ícones, prévia do link e fonte Montserrat
-├── img/            fotos da loja
-├── CNAME           domínio lucascell.com.br (não apagar)
-├── .nojekyll       publica os arquivos como estão
-├── CLAUDE.md       instruções do projeto
+├── site/                 só esta pasta vai para o ar
+│   ├── index.html        página do site
+│   ├── conteudo.js       conteúdo padrão e ligação com o banco
+│   ├── admin/            Área do Administrador
+│   ├── 404.html          página não encontrada
+│   ├── _headers          proteções do navegador (Cloudflare)
+│   ├── favicon.ico       ícone da aba (as duas ferramentas da logo)
+│   ├── assets/           ícones, prévia do link e fonte Montserrat
+│   └── img/              logo e fotos da loja
+├── supabase/             SQL das tabelas e funções lc_*
+├── logo-lucascell.png    logo deste README
+├── CLAUDE.md             instruções do projeto
 └── README.md
 ```
 
 ## 6. Segurança
 
-- Repositório público: nunca guardar senhas, tokens ou chaves.
+- Só a pasta `site/` é publicada: banco, README e anotações não vão para o ar.
+- `site/_headers` limita de onde a página carrega arquivos, impede que outros sites a abram dentro de um quadro e tira o painel dos buscadores.
+- O repositório fica privado; mesmo assim, nunca guardar senhas, tokens ou chaves.
 - A chave em `conteudo.js` é a publicável. As tabelas não têm acesso direto: só as funções `lc_*` falam com elas.
 - Senhas ficam só como hash (bcrypt). Os links de primeiro acesso nunca entram no repositório.
 - O site não coleta nem guarda dados: o pedido de orçamento abre o WhatsApp do próprio visitante.
 
 ## 7. Pendências
 
-- [ ] Ativar o GitHub Pages e apontar o DNS do domínio
+- [ ] Conectar o repositório ao Cloudflare Pages (pasta `site`, sem comando de build)
+- [ ] Trocar os servidores DNS do domínio no Registro.br pelos do Cloudflare
+- [ ] Desligar o GitHub Pages e deixar o repositório privado
 - [ ] Incluir as avaliações reais do Google
 - [ ] Trocar a logo e as fotos pelas originais em alta qualidade
 
