@@ -29,7 +29,7 @@ HTML, CSS e JavaScript puros · GitHub Pages</p>
 |---|---|
 | Cliente | LucasCell, manutenção de celulares e tablets |
 | Endereço | https://lucascell.com.br/ |
-| Contato da loja | WhatsApp (27) 99778-3892 e Instagram [@lucas.cell__](https://www.instagram.com/lucas.cell__/) |
+| Contato da loja | WhatsApp (27) 99778-3892 (Jardim Camburi) e Instagram [@lucas.cell__](https://www.instagram.com/lucas.cell__/) |
 | Lojas | Jardim Camburi (Vitória) e Jardim Carapina (Serra) |
 | Desenvolvimento | BK Serviços &amp; Sistemas |
 
@@ -40,6 +40,7 @@ HTML, CSS e JavaScript puros · GitHub Pages</p>
 | Página inicial | Pronta |
 | Prévia do link (tags `og:`/`twitter:` e `assets/og-lucascell.jpg`) | Pronta |
 | Link **BK Serviços ↗** na barra (computador e celular) | Pronto |
+| Área do Administrador (`/admin`) | Código pronto; funciona depois de rodar `supabase/001_painel.sql` no banco da BK |
 | Domínio | Contratado; falta conferir o DNS |
 | Edição da prévia pela Área da Equipe | Não incluída por enquanto |
 
@@ -50,25 +51,43 @@ HTML, CSS e JavaScript puros · GitHub Pages</p>
 | Topo | Comparação da tela trincada com a tela nova, arrastando o dedo |
 | Serviços | Tela, bateria, conector de carga e tablet |
 | Bancada | Fotos de consertos |
-| Orçamento | Marca, serviço e modelo viram uma mensagem pronta no WhatsApp |
+| Orçamento | Loja (Jardim Carapina primeiro), marca, serviço e modelo viram uma mensagem pronta no WhatsApp |
 | Acessórios e usados | Produtos e compra e venda de aparelhos |
 | Lojas | Endereços e rotas |
 | Dúvidas | Perguntas frequentes |
 
 ## 4. Configuração
 
-| O que mudar | Onde |
+O conteúdo é editado em **lucascell.com.br/admin** (sem botão no site), pelo celular ou pelo computador.
+
+| Área do painel | O que muda |
 |---|---|
-| Número do WhatsApp | `WHATSAPP`, no início do script do `index.html` |
-| Serviços e marcas | Listas `S`, `M` e `D` do `index.html` |
-| Dúvidas frequentes | Lista `Q` do `index.html` |
-| Fotos | Pasta `img/`, mantendo o nome do arquivo |
+| Lojas | Nome, WhatsApp, endereço, horário, mais informações, até 8 fotos e a ordem (a primeira é a prioritária no orçamento) |
+| Textos | Títulos e textos da página e o Instagram |
+| Serviços, Acessórios, Dúvidas, Fotos | Itens, descrições, fotos e ordem |
+| Versões | As últimas 20 publicações, para voltar atrás |
+| Acesso | Trocar a própria senha e gerar um novo link para o outro administrador |
+
+| Acesso | Como funciona |
+|---|---|
+| Administradores | `admin01` e `iranlopes`, com as mesmas permissões |
+| Primeiro acesso | Link de uso único, sem senha, válido por 7 dias: a pessoa cria a senha ao entrar |
+| Depois | Usuário e senha; 8 erros bloqueiam por 10 minutos; a sessão dura 7 dias |
+
+| Onde fica | O quê |
+|---|---|
+| `conteudo.js` | Conteúdo padrão (vale até a primeira publicação no painel e se o banco estiver fora do ar) |
+| Banco da BK, tabelas `lc_*` | Conteúdo publicado, versões, fotos e administradores (`supabase/001_painel.sql`) |
+| `index.html` | Prévia do link do WhatsApp (tags `og:`), que não é editada pelo painel |
 
 ## 5. Estrutura do repositório
 
 ```
 lucascell/
-├── index.html      página completa
+├── index.html      página do site
+├── conteudo.js     conteúdo padrão e ligação com o banco
+├── admin/          Área do Administrador
+├── supabase/       SQL das tabelas e funções lc_*
 ├── assets/         logo, ícones, prévia do link e fonte Montserrat
 ├── img/            fotos da loja
 ├── CNAME           domínio lucascell.com.br (não apagar)
@@ -80,15 +99,17 @@ lucascell/
 ## 6. Segurança
 
 - Repositório público: nunca guardar senhas, tokens ou chaves.
+- A chave em `conteudo.js` é a publicável. As tabelas não têm acesso direto: só as funções `lc_*` falam com elas.
+- Senhas ficam só como hash (bcrypt). Os links de primeiro acesso nunca entram no repositório.
 - O site não coleta nem guarda dados: o pedido de orçamento abre o WhatsApp do próprio visitante.
 
 ## 7. Pendências
 
 - [ ] Ativar o GitHub Pages e apontar o DNS do domínio
 - [ ] Confirmar com a loja: endereço de Jardim Camburi, prazo, garantia, busca e entrega, horário e pagamento
+- [ ] Cadastrar no painel o WhatsApp, o horário e as fotos de Jardim Carapina
 - [ ] Incluir as avaliações reais do Google
 - [ ] Trocar a logo e as fotos pelas originais em alta qualidade
-- [ ] Foto da loja de Jardim Carapina
 
 ---
 

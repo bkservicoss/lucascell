@@ -80,16 +80,16 @@ nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--noit
 </style>
 <header><div class="w">
 <a class="marca" href="#topo"><img src="img/logo.png" width="800" height="203" alt="LucasCell"></a>
-<nav id="nav" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#acessorios">Acessórios</a><a href="#usados">Usados</a><a href="#loja">Lojas</a><a href="#duvidas">Dúvidas</a><a class="bk" href="https://bkservicoss.com.br/" target="_blank" rel="noopener">BK Serviços ↗</a></nav>
+<nav id="nav" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#acessorios">Acessórios</a><a href="#usados">Usados</a><a href="#lojas">Lojas</a><a href="#duvidas">Dúvidas</a><a class="bk" href="https://bkservicoss.com.br/" target="_blank" rel="noopener">BK Serviços ↗</a></nav>
 <button id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg></button>
-<a class="btn" data-z="Olá! Vim pelo site da LucasCell."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap"/></svg>WhatsApp</a>
+<a class="btn" href="#lojas" data-z="Olá! Vim pelo site da LucasCell."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap"/></svg>WhatsApp</a>
 </div></header>
 
 <main id="topo">
 <section class="hero"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#fones)"/></svg><div class="w">
 <div>
-<h1>Seu celular quebrou? A gente conserta.</h1>
-<p>Manutenção de celulares e tablets em Jardim Camburi e Jardim Carapina.</p>
+<h1 data-t="hero_titulo">Seu celular quebrou? A gente conserta.</h1>
+<p data-t="hero_texto">Manutenção de celulares e tablets em Jardim Carapina e Jardim Camburi.</p>
 <a class="btn" href="#orcamento">Pedir orçamento</a>
 </div>
 <div class="fone" id="fone" style="--p:52%">
@@ -114,11 +114,11 @@ nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--noit
 @media(max-width:460px){.serv{gap:10px}.serv div{padding:14px;font-size:15px}.serv h3{font-size:18px}}
 </style>
 <section class="band" id="servicos"><div class="w">
-<h2>O que aconteceu com o seu celular?</h2><p style="margin-top:12px">Toque no problema para levar ao pedido de orçamento.</p>
+<h2 data-t="serv_titulo">O que aconteceu com o seu celular?</h2><p style="margin-top:12px" data-t="serv_texto">Toque no problema para levar ao pedido de orçamento.</p>
 <div class="serv" id="serv"></div>
-<p class="mais">Também fazemos recondicionamento de tela original, troca de vidro, tampa traseira e carcaça.</p>
+<p class="mais" data-t="serv_mais">Também fazemos recondicionamento de tela original, troca de vidro, tampa traseira e carcaça.</p>
 </div></section>
-<section class="band oficina"><div class="w"><div><h2>Na nossa bancada</h2><p>Do iPhone ao Xiaomi, cada aparelho é aberto e consertado pela nossa equipe técnica. Veja mais trabalhos em <a href="https://www.instagram.com/lucas.cell__/" target="_blank" rel="noopener">@lucas.cell__</a>.</p></div><img src="img/bancada.jpg" width="446" height="797" loading="lazy" alt="Técnico montando um Samsung Galaxy Note 20 Ultra"><img src="img/placa.jpg" width="795" height="795" loading="lazy" alt="Xiaomi azul desmontado na bancada"></div></section>
+<section class="band oficina"><div class="w"><div><h2 data-t="banc_titulo">Na nossa bancada</h2><p data-t="banc_texto">Do iPhone ao Xiaomi, cada aparelho é aberto e consertado pela nossa equipe técnica.</p><p>Veja mais trabalhos em <a data-insta href="https://www.instagram.com/lucas.cell__/" target="_blank" rel="noopener">@lucas.cell__</a>.</p></div><img data-f="bancada1" src="img/bancada.jpg" width="446" height="797" loading="lazy" alt="Técnico montando um Samsung Galaxy Note 20 Ultra"><img data-f="bancada2" src="img/placa.jpg" width="795" height="795" loading="lazy" alt="Xiaomi azul desmontado na bancada"></div></section>
 
 <style>
 .orc{background:var(--noite);color:#fff}
@@ -130,14 +130,16 @@ fieldset{border:0;padding:0;margin:0 0 24px}legend,.lb{font-weight:700;margin-bo
 .ops input:checked+span{background:var(--ciano);color:var(--ink)}.ops input:focus-visible+span{outline:3px solid var(--sol);outline-offset:2px}
 #modelo{width:100%;min-height:52px;border-radius:12px;border:2px solid #6a6fd0;background:#262980;color:#fff;font:17px Montserrat,Arial,sans-serif;padding:10px 16px}#modelo::placeholder{color:#b8c5f5}
 .msg{background:#d9fdd3;color:#10301c;border-radius:18px 18px 4px 18px;padding:16px 20px;margin:26px 0 18px;font-size:17px;overflow-wrap:anywhere}
-.orc .btn{width:100%}
+.orc .btn{width:100%}.orc .btn[aria-disabled=true]{background:#4a4eb5;cursor:not-allowed}
+.lojas label{flex:1 1 190px}.lojas span{place-items:start;padding:12px 18px;line-height:1.35}.lojas small{font-weight:500;font-size:14px}.lojas input:disabled+span{opacity:.6;cursor:not-allowed}
 .passos{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:18px}.passos li{border-top:2px solid #4a4eb5;padding-top:14px}.passos b{display:block;font:600 21px/1.2 Montserrat,Arial,sans-serif;color:var(--ciano)}
 @media(max-width:760px){.orc .w{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band orc" id="orcamento"><div class="w">
-<div><h2>Peça seu orçamento</h2>
-<ol class="passos"><li><b>Conte o problema</b>Escolha a marca, o defeito e escreva o modelo.</li><li><b>Envie no WhatsApp</b>A mensagem já sai pronta, é só tocar em enviar.</li><li><b>Leve na loja</b>Jardim Camburi ou Jardim Carapina, a que ficar mais perto.</li></ol></div>
+<div><h2 data-t="orc_titulo">Peça seu orçamento</h2>
+<ol class="passos"><li><b data-t="passo1_titulo">Escolha a loja</b><span data-t="passo1_texto">Cada loja tem o próprio WhatsApp.</span></li><li><b data-t="passo2_titulo">Conte o problema</b><span data-t="passo2_texto">Marque o aparelho, o defeito e escreva o modelo.</span></li><li><b data-t="passo3_titulo">Envie no WhatsApp</b><span data-t="passo3_texto">A mensagem já sai pronta, é só tocar em enviar.</span></li></ol></div>
 <form id="form">
+<fieldset id="qual"><legend>Qual loja vai atender você?</legend><div class="ops lojas" id="lojas-orc"></div></fieldset>
 <fieldset><legend>Marca</legend><div class="ops" id="marcas"></div></fieldset>
 <fieldset><legend>O que você precisa</legend><div class="ops" id="defeitos"></div></fieldset>
 <label class="lb" for="modelo">Modelo</label><input id="modelo" autocomplete="off" maxlength="60" placeholder="Ex.: Galaxy A54">
@@ -154,17 +156,17 @@ fieldset{border:0;padding:0;margin:0 0 24px}legend,.lb{font-weight:700;margin-bo
 @media(max-width:700px){.usa .w{grid-template-columns:minmax(0,1fr)}.usa .btn{width:100%}}
 </style>
 <section class="band" id="acessorios"><div class="w">
-<h2>Também temos acessórios de qualidade</h2>
-<div class="ace"><figure><img src="img/capinhas.jpg" width="795" height="795" loading="lazy" alt="Capinha, película e iPhone com o cartão da LucasCell"><figcaption>Capinhas e películas</figcaption></figure><figure><img src="img/som.jpg" width="795" height="795" loading="lazy" alt="Caixas de som JBL Go 2 empilhadas"><figcaption>Caixas de som</figcaption></figure><figure><img src="img/relogio.jpg" width="450" height="450" loading="lazy" alt="Smartwatch com o menu aberto"><figcaption>Smartwatches</figcaption></figure></div>
-<p style="margin-bottom:22px">Também temos fones, carregadores e cabos.</p>
-<a class="btn" data-z="Olá! Vim pelo site da LucasCell. Quero saber quais acessórios vocês têm."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap"/></svg>Perguntar por um acessório</a>
+<h2 data-t="ace_titulo">Também temos acessórios de qualidade</h2>
+<div class="ace" id="ace"></div>
+<p style="margin-bottom:22px" data-t="ace_texto">Também temos fones, carregadores e cabos.</p>
+<a class="btn" href="#lojas" data-z="Olá! Vim pelo site da LucasCell. Quero saber quais acessórios vocês têm."><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zap"/></svg>Perguntar por um acessório</a>
 </div></section>
 
 <section class="band usa" id="usados"><div class="w">
-<img src="img/usados.jpg" width="636" height="600" loading="lazy" alt="iPhones expostos no balcão da LucasCell">
-<div><h2>Compra e venda de celulares usados</h2>
-<div class="o"><h3>Quero vender o meu</h3><p>Mande o modelo, a memória e como está o aparelho.</p><a class="btn" data-z="Olá! Vim pelo site da LucasCell. Quero vender meu celular. Modelo, memória e estado: ">Oferecer meu celular</a></div>
-<div class="o"><h3>Quero comprar um usado</h3><p>Diga o que procura e quanto quer gastar.</p><a class="btn" data-z="Olá! Vim pelo site da LucasCell. Procuro um celular usado. Modelo e faixa de preço: ">Ver o que tem na loja</a></div></div>
+<img data-f="usados" src="img/usados.jpg" width="636" height="600" loading="lazy" alt="iPhones expostos no balcão da LucasCell">
+<div><h2 data-t="usa_titulo">Compra e venda de celulares usados</h2>
+<div class="o"><h3 data-t="vender_titulo">Quero vender o meu</h3><p data-t="vender_texto">Mande o modelo, a memória e como está o aparelho.</p><a class="btn" href="#lojas" data-z="Olá! Vim pelo site da LucasCell. Quero vender meu celular. Modelo, memória e estado: ">Oferecer meu celular</a></div>
+<div class="o"><h3 data-t="comprar_titulo">Quero comprar um usado</h3><p data-t="comprar_texto">Diga o que procura e quanto quer gastar.</p><a class="btn" href="#lojas" data-z="Olá! Vim pelo site da LucasCell. Procuro um celular usado. Modelo e faixa de preço: ">Ver o que tem na loja</a></div></div>
 </div></section>
 
 <style>
@@ -172,7 +174,11 @@ fieldset{border:0;padding:0;margin:0 0 24px}legend,.lb{font-weight:700;margin-bo
 .uns article{background:var(--noite);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}.uns .f{height:300px;width:100%;object-fit:cover;object-position:0 0}
 .uns .p{background:var(--ciano);display:grid;place-items:center;position:relative}.uns .p svg{position:absolute;inset:0;width:100%;height:100%;opacity:.3}.uns .p img{width:72%;position:relative}
 .uns .c{padding:24px;display:flex;flex-direction:column;flex:1;gap:14px}.uns address{font-style:normal;margin-bottom:auto}.uns h3{font-size:25px}
-.loja .btn{background:#fff;color:var(--azul)}.loja .btn:hover{background:var(--ciano);color:var(--ink)}.hor{margin-top:22px}
+.loja .btn{background:#fff;color:var(--azul)}.loja .btn:hover{background:var(--ciano);color:var(--ink)}.uns .tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.uns .tira img{flex:0 0 100%;scroll-snap-align:start}.uns .tira.v img{flex-basis:88%}
+.uns dl{margin:0;display:grid;gap:8px}.uns dt{font-weight:700;color:var(--sol)}.uns dd{margin:0;white-space:pre-line}.uns .bts{display:grid;gap:10px;margin-top:auto}.uns .bts .z{background:var(--zap);color:#fff}.uns address{margin-bottom:0}
+dialog{border:0;border-radius:20px;padding:26px;width:min(420px,92vw);color:var(--ink)}dialog::backdrop{background:#0b0c33b3}dialog h2{font-size:25px;margin-bottom:16px}
+dialog a,dialog button{display:block;width:100%;min-height:54px;border-radius:14px;padding:12px 18px;margin-top:10px;font:600 17px/1.35 Montserrat,Arial,sans-serif;text-align:left;text-decoration:none}dialog a{background:var(--azul);color:#fff}dialog a small{display:block;font-weight:500;font-size:14px}dialog button{background:#e8f6fe;color:var(--ink);border:0;text-align:center;cursor:pointer}
+#previa{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:#fff;color:var(--ink);border:3px solid var(--ciano);border-radius:14px;padding:12px 16px;font-weight:600;text-align:center}
 details{border-bottom:2px solid #cfdcfb}summary{cursor:pointer;font:600 21px/1.3 Montserrat,Arial,sans-serif;padding:18px 36px 18px 0;position:relative;list-style:none}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:30px;color:var(--azul)}details[open] summary::after{content:"–"}details p{padding-bottom:20px}
 .duv .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px}
@@ -182,69 +188,84 @@ footer small{font-size:14px;max-width:80ch}
 @media(max-width:760px){.uns,.duv .w{grid-template-columns:minmax(0,1fr)}.fim .btn,.loja .btn{width:100%}}
 </style>
 
-<section class="band loja" id="loja"><div class="w">
-<h2>Duas lojas para você escolher</h2><div class="uns">
-<article><img class="f" src="img/fachada.jpg" width="446" height="727" loading="lazy" alt="Fachada da LucasCell em Jardim Camburi"><div class="c"><h3>Jardim Camburi</h3><address>Av. Judith Leão Castello Ribeiro, 320, Loja 2<br>Vitória, ES, 29090-720</address><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Judith%20Le%C3%A3o%20Castello%20Ribeiro%2C%20320%2C%20Jardim%20Camburi%2C%20Vit%C3%B3ria%20-%20ES">Traçar rota</a></div></article>
-<article><div class="f p"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#fones)"/></svg><img src="img/logo.png" width="800" height="203" alt=""></div><div class="c"><h3>Jardim Carapina</h3><address>Av. Porto Seguro, 207, em frente ao Banesfácil<br>Serra, ES</address><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenida%20Porto%20Seguro%2C%20207%2C%20Jardim%20Carapina%2C%20Serra%20-%20ES">Traçar rota</a></div></article></div>
-<p class="hor">WhatsApp <a data-z="Olá! Vim pelo site da LucasCell.">(27) 99778-3892</a>.</p>
+<section class="band loja" id="lojas"><div class="w">
+<h2 data-t="lojas_titulo">Escolha a loja mais perto de você</h2><div class="uns" id="uns"></div>
 </div></section>
 
-<section class="band duv" id="duvidas"><div class="w"><h2>Dúvidas frequentes</h2><div id="faq"></div></div></section>
+<section class="band duv" id="duvidas"><div class="w"><h2 data-t="duv_titulo">Dúvidas frequentes</h2><div id="faq"></div></div></section>
 
-<section class="band fim"><div class="w"><h2>Seu celular pronto para usar de novo</h2><a class="btn" href="#orcamento">Pedir orçamento</a></div></section>
+<section class="band fim"><div class="w"><h2 data-t="fim_titulo">Seu celular pronto para usar de novo</h2><a class="btn" href="#orcamento">Pedir orçamento</a></div></section>
 </main>
 
 <footer><div class="w">
 <a class="marca" href="#topo"><img src="img/logo.png" width="800" height="203" alt="LucasCell"></a>
-<p>Manutenção de celulares e tablets<br>Jardim Camburi, Vitória, e Jardim Carapina, Serra<br>WhatsApp <a data-z="Olá! Vim pelo site da LucasCell.">(27) 99778-3892</a><br>Instagram <a href="https://www.instagram.com/lucas.cell__/" target="_blank" rel="noopener">@lucas.cell__</a></p>
+<p><span data-t="rodape">Manutenção de celulares e tablets</span><br><span id="pe-lojas"></span>Instagram <a data-insta href="https://www.instagram.com/lucas.cell__/" target="_blank" rel="noopener">@lucas.cell__</a></p>
 <small>Empresa independente. Os nomes das marcas servem apenas para identificar os aparelhos. As fotos do comparador são de aparelhos diferentes.</small>
 <small>Site por <a href="https://bkservicoss.com.br/" target="_blank" rel="noopener">BK Serviços</a></small>
 </div></footer>
+<dialog id="escolha" aria-labelledby="esc-t"><h2 id="esc-t">Qual loja você quer chamar?</h2><div id="esc-l"></div><button type="button" id="esc-f">Fechar</button></dialog>
 
+<script src="conteudo.js"></script>
 <script>
 {
-// Número da loja com 55 + DDD, só dígitos.
-const WHATSAPP='5527997783892';
-const $=i=>document.getElementById(i);
+const $=i=>document.getElementById(i),E=lcEsc;
 const menu=v=>{$('nav').classList.toggle('on',v);$('menu').setAttribute('aria-expanded',v);$('menu').setAttribute('aria-label',v?'Fechar menu':'Abrir menu')};
 $('menu').addEventListener('click',()=>menu(!$('nav').classList.contains('on')));
 $('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-const zap=t=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t);
-document.querySelectorAll('[data-z]').forEach(a=>{a.href=zap(a.dataset.z);a.target='_blank';a.rel='noopener'});
 
-const S=[
-['Troca de tela','Tela quebrada','Vidro trincado, mancha ou toque falhando.','tela'],
-['Troca de bateria','Bateria ruim','Descarrega rápido, estufou ou desliga sozinho.','bateria'],
-['Troca de conector de carga','Não carrega','Cabo frouxo ou carga que vai e volta.','conector'],
-['Conserto de tablet','Tablet com defeito','Vidro, toque ou tela do iPad e de outros tablets.','tablet']];
-$('serv').innerHTML=S.map((s,i)=>`<a href="#orcamento" data-i="${i}"><img src="img/${s[3]}.jpg" width="795" height="795" alt=""><div><h3>${s[1]}</h3><span>${s[2]}</span><strong>${s[0]}</strong></div></a>`).join('');
-const fx=['Troca de tela','Troca de bateria','Conector de carga','Conserto de tablet','Recondicionamento de tela','Capinhas e películas','Compra e venda de usados'].map(t=>`<span>${t}</span>`).join('');
-$('faixa').innerHTML=fx.repeat(4);
+const M=['iPhone','Samsung','Motorola','Xiaomi','Outra'];
+let C,D=[],loja=null,servico='';
+const link=(l,texto)=>`https://wa.me/55${lcZap(l.whatsapp)}?text=${encodeURIComponent(texto)}`;
+const comZap=()=>C.lojas.filter(l=>lcZap(l.whatsapp));
+const rota=l=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent([l.endereco,l.nome,l.cidade].filter(Boolean).join(', '));
+const ops=(id,n,l,a)=>$(id).innerHTML=l.map((x,i)=>`<label><input type="radio" name="${n}" id="${n}${i}" value="${i}"${i===a?' checked':''}${x.off?' disabled':''}><span>${x.h}</span></label>`).join('');
+const val=n=>+(document.querySelector(`input[name=${n}]:checked`)?.value??-1);
+const cartaoLoja=l=>{const f=(l.fotos||[]).filter(x=>lcFoto(x)),z=lcMostraZap(l.whatsapp);
+ return `<article><div class="${f.length?'tira'+(f.length>1?' v':''):'f p'}"${f.length>1?` tabindex="0" role="group" aria-label="Fotos da loja de ${E(l.nome)}"`:''}>${f.length?f.map(x=>`<img class="f" ${lcFoto(x)} alt="Loja de ${E(l.nome)}">`).join(''):'<svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#fones)"/></svg><img src="img/logo.png" width="800" height="203" alt="">'}</div>
+<div class="c"><h3>${E(l.nome)}</h3><address>${[l.endereco,l.referencia,l.cidade].filter(Boolean).map(E).join('<br>')}</address>
+<dl>${l.horario?`<div><dt>Horário</dt><dd>${E(l.horario)}</dd></div>`:''}${z?`<div><dt>WhatsApp</dt><dd>${z}</dd></div>`:''}${l.info?`<div><dt>Sobre esta loja</dt><dd>${E(l.info)}</dd></div>`:''}</dl>
+<div class="bts">${z?`<a class="btn z" target="_blank" rel="noopener" href="${E(link(l,`Olá! Vim pelo site da LucasCell. Quero falar com a loja de ${l.nome}.`))}">Chamar no WhatsApp</a>`:''}${l.endereco?`<a class="btn" target="_blank" rel="noopener" href="${E(rota(l))}">Traçar rota</a>`:''}</div></div></article>`};
 
-const M=['iPhone','Samsung','Motorola','Xiaomi','Outra'],D=[...S.map(s=>s[0]),'Compra ou venda de usado','Outro problema'];
-const ops=(id,n,l)=>$(id).innerHTML=l.map((t,i)=>`<label><input type="radio" name="${n}" id="${n}${i}" value="${i}"${i?'':' checked'}><span>${t}</span></label>`).join('');
-ops('marcas','m',M);ops('defeitos','d',D);
-const val=n=>+document.querySelector(`input[name=${n}]:checked`).value;
-const texto=()=>{const mo=$('modelo').value.trim(),m=val('m');
- return `Olá! Vim pelo site da LucasCell. Preciso de: ${D[val('d')].toLowerCase()}. Aparelho: ${m==4?(mo||'outra marca'):M[m]+(mo?' '+mo:'')}.`};
-const pinta=()=>{const t=texto();$('msg').textContent=t;const a=$('enviar');a.href=zap(t);a.target='_blank';a.rel='noopener'};
-$('form').addEventListener('input',pinta);
+function monta(c){C=c;
+ const marca=Math.max(0,val('m'));
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=c.textos[e.dataset.t]??'');
+ document.querySelectorAll('[data-f]').forEach(e=>{const f=c.fotos[e.dataset.f];if(/^db:/.test(f)){e.dataset.foto=f}else if(lcFoto(f))e.src=f});
+ const ig=String(c.textos.instagram).replace(/[^\w.]/g,'');document.querySelectorAll('[data-insta]').forEach(a=>{a.href=`https://www.instagram.com/${ig}/`;a.textContent='@'+ig});
+ $('serv').innerHTML=c.servicos.map((s,i)=>`<a href="#orcamento" data-i="${i}"><img ${lcFoto(s.foto)} width="795" height="795" alt=""><div><h3>${E(s.titulo)}</h3><span>${E(s.texto)}</span><strong>${E(s.servico)}</strong></div></a>`).join('');
+ $('ace').innerHTML=c.acessorios.map(a=>`<figure><img ${lcFoto(a.foto)} width="795" height="795" alt=""><figcaption>${E(a.nome)}</figcaption></figure>`).join('');
+ $('faq').innerHTML=c.duvidas.map((q,i)=>`<details${i?'':' open'}><summary>${E(q.pergunta)}</summary><p>${E(q.resposta)}</p></details>`).join('');
+ $('faixa').innerHTML=[...c.servicos.map(s=>s.servico),...c.acessorios.map(a=>a.nome)].map(x=>`<span>${E(x)}</span>`).join('').repeat(4);
+ $('uns').innerHTML=c.lojas.map(cartaoLoja).join('');
+ $('pe-lojas').innerHTML=c.lojas.map(l=>`${E(l.nome)}${lcZap(l.whatsapp)?': WhatsApp '+lcMostraZap(l.whatsapp):''}<br>`).join('');
+ D=[...c.servicos.map(s=>s.servico),'Compra ou venda de usado','Outro problema'];
+ // a primeira loja com WhatsApp já vem marcada; a ordem é a do painel
+ let li=c.lojas.findIndex(l=>l.id===loja&&lcZap(l.whatsapp));if(li<0)li=c.lojas.findIndex(l=>lcZap(l.whatsapp));
+ ops('lojas-orc','l',c.lojas.map(l=>({off:!lcZap(l.whatsapp),h:`${E(l.nome)}<small>${lcMostraZap(l.whatsapp)||'WhatsApp em breve'}</small>`})),li);
+ ops('marcas','m',M.map(h=>({h})),marca);ops('defeitos','d',D.map(h=>({h:E(h)})),Math.max(0,D.indexOf(servico)));
+ lcCarregaFotos();pinta()}
+function pinta(){const l=C.lojas[val('l')],mo=$('modelo').value.trim(),m=val('m'),d=D[val('d')]||'';servico=d;
+ const t=`Olá! Vim pelo site da LucasCell. Quero atendimento na loja de ${l?l.nome:''}. Preciso de: ${d.charAt(0).toLowerCase()+d.slice(1)}. Aparelho: ${m==4?(mo||'outra marca'):M[m]+(mo?' '+mo:'')}.`;
+ $('msg').textContent=l?t:'O WhatsApp das lojas ainda não foi cadastrado.';
+ const a=$('enviar');a.setAttribute('aria-disabled',!l);if(l){a.href=link(l,t);a.target='_blank';a.rel='noopener'}else a.removeAttribute('href')}
+$('form').addEventListener('input',e=>{if(e.target.name==='l')loja=C.lojas[val('l')].id;pinta()});
 $('form').addEventListener('submit',e=>e.preventDefault());
 $('serv').addEventListener('click',e=>{const a=e.target.closest('a');if(a){$('d'+a.dataset.i).checked=true;pinta()}});
 
-const Q=[['Quais serviços vocês fazem?','Troca de tela, vidro, bateria, conector de carga, tampa traseira e carcaça, além de recondicionamento de tela original e conserto de tablets.'],
-['Quais marcas vocês atendem?','Apple, Samsung, Xiaomi, Motorola, LG, Asus e Sony.'],
-['Qual a diferença entre tela incell e OLED?','A incell custa menos, mas tem cores menos vivas e toque menos sensível. A OLED fica mais próxima da original em cor e toque.']];
-$('faq').innerHTML=Q.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
-
+// botões gerais de WhatsApp: perguntam a loja quando há mais de uma com número
+document.addEventListener('click',e=>{const a=e.target.closest('[data-z]');if(!a)return;const L=comZap();if(!L.length)return;e.preventDefault();
+ $('esc-l').innerHTML=L.map(l=>`<a target="_blank" rel="noopener" href="${E(link(l,a.dataset.z))}">${E(l.nome)}<small>${lcMostraZap(l.whatsapp)}</small></a>`).join('');$('escolha').showModal()});
+$('esc-f').addEventListener('click',()=>$('escolha').close());
+$('escolha').addEventListener('click',e=>{if(e.target===$('escolha')||e.target.closest('a'))$('escolha').close()});
 $('compara').addEventListener('input',e=>$('fone').style.setProperty('--p',e.target.value+'%'));
 
-const hot=window.claude?.hot;
-const abre=d=>{if(d&&d.m!=null){$('m'+d.m).checked=true;$('d'+d.d).checked=true;$('modelo').value=d.t||''}pinta()};
-hot?.snapshot?.(()=>({m:val('m'),d:val('d'),t:$('modelo').value}));
-pinta();
-if(hot?.ready)hot.ready(abre);else abre(hot?.data);
+const le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+if(new URLSearchParams(location.search).has('previa')&&le('lc_previa')){ // prévia aberta pelo painel, só neste aparelho
+ monta(lcJunta(le('lc_previa')));document.body.insertAdjacentHTML('beforeend','<div id="previa">Prévia: estas mudanças ainda não foram publicadas.</div>');
+}else{
+ monta(lcJunta(le('lc_site')));
+ lcApi('lc_site').then(d=>{const n=JSON.stringify(d);if(n!==JSON.stringify(le('lc_site')))monta(lcJunta(d));try{localStorage.setItem('lc_site',n)}catch{}}).catch(()=>{});
+}
 }
 </script>
 </body>

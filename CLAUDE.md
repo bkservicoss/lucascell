@@ -8,7 +8,10 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - Prefere passo a passo curto, com o caminho exato dos menus, e decisões em checklist com opções clicáveis.
 
 ## Mapa
-- `index.html`: página completa, com estilos e script. No script: `WHATSAPP` (número), `S` (serviços), `M` (marcas), `D` (opções do orçamento) e `Q` (dúvidas).
+- `index.html`: página do site. Textos editáveis têm `data-t="chave"`; listas são montadas por `monta()`.
+- `conteudo.js`: `LC_PADRAO` (conteúdo padrão), `lcApi` (funções do banco), fotos e telefone. Usado pelo site e pelo painel.
+- `admin/index.html`: Área do Administrador, pensada primeiro para celular. Prévia em `/?previa=1` (só no aparelho de quem edita).
+- `supabase/001_painel.sql`: tabelas e funções `lc_*` no banco da BK (projeto `nmrxdymgxqlgrgeizgso`, esquema `public`).
 - `assets/`: logo do README, `favicon.png`, `icone-180.png`, `og-lucascell.jpg` (prévia 1200 × 630) e `montserrat.woff2`.
 - `img/`: `logo.png` (branca, fundo transparente) e fotos da loja.
 - `CNAME`: domínio (não apagar). `.nojekyll`: publica os arquivos como estão.
@@ -17,6 +20,10 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - GitHub Pages pela branch `main`, pasta raiz. Não há compilação nem workflow: cada commit na `main` publica.
 
 ## Regras
+- **Painel sem botão no site:** o acesso é só por `/admin`. Administradores `admin01` e `iranlopes`, com as mesmas permissões; primeiro acesso por link de uso único.
+- **Lojas:** cada uma tem o próprio WhatsApp. Jardim Carapina é a prioritária (primeira da lista). Nunca mandar o cliente de uma loja para o número da outra.
+- Texto novo no site: criar a chave em `LC_PADRAO.textos`, o `data-t` no `index.html` e o rótulo em `ROT` no painel. Tudo que vem do banco passa por `lcEsc` ou `textContent`.
+- Tabelas `lc_*` com RLS e sem acesso direto; mudança no banco vira novo arquivo em `supabase/`.
 - **Link para a BK:** a barra superior leva **"BK Serviços ↗"** para `https://bkservicoss.com.br/`, com `target="_blank" rel="noopener"`, no computador e no celular.
 - **Link de divulgação para WhatsApp:** tags `og:`/`twitter:` escritas no `index.html`, com imagem 1200 × 630 de endereço completo. A edição pela Área da Equipe ainda não foi incluída, por escolha do dono.
 - **Só publicar o que a loja confirmou.** Prazo, garantia, busca e entrega, horário, pagamento e avaliações estão fora do site até a confirmação. Não inventar depoimentos nem números.

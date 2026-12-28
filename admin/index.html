@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Painel LucasCell</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<style>
+@font-face{font-family:Montserrat;src:url(../assets/montserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--azul:#2e3192;--noite:#1b1d63;--ciano:#19b9f5;--sol:#8fe3ff;--ink:#16184f;--claro:#e8f6fe;--linha:#c9d3ee;--erro:#b3142b;--ok:#0c7a3d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Montserrat,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.01em}h1{font-size:28px}h2{font-size:26px}h3{font-size:19px}p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea{width:100%;min-height:48px;border:2px solid var(--linha);border-radius:12px;padding:10px 14px;background:#fff}textarea{min-height:88px;resize:vertical;display:block}
+input:focus,textarea:focus{border-color:var(--azul);outline:0}:focus-visible{outline:3px solid var(--ciano);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px}label>input,label>textarea{margin-top:6px;font-weight:500;font-size:16px}
+.b{min-height:48px;padding:10px 20px;border:0;border-radius:12px;background:var(--azul);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.b.s{background:var(--claro);color:var(--ink)}.b.r{background:#fdeaec;color:var(--erro)}.b:disabled{opacity:.5;cursor:default}
+.nota{font-size:14px;color:#474b80}.erro{color:var(--erro);font-weight:600}.erro:empty{display:none}
+#porta{min-height:100vh;background:var(--azul);display:grid;place-items:center;padding:20px}
+#porta form{background:#fff;border-radius:22px;padding:28px 24px;width:min(420px,100%);display:grid;gap:16px}
+#porta img{width:210px;height:auto;margin:0 auto 22px;display:block}
+header{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:14px}
+header img{width:130px;height:auto;margin-right:auto}header span{font-size:14px;font-weight:600}
+.corpo{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1160px;margin:auto}
+nav{padding:22px 10px;display:grid;gap:4px;align-content:start;position:sticky;top:60px;height:max-content}
+nav button{background:none;border:0;text-align:left;padding:12px 16px;border-radius:12px;font-weight:600;min-height:46px;cursor:pointer}nav button[aria-current=true]{background:var(--azul);color:#fff}
+main{padding:26px 20px 130px;display:grid;gap:22px;align-content:start}
+.card{border:2px solid var(--linha);border-radius:18px;padding:18px;display:grid;gap:14px}
+.topo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.topo h3{margin-right:auto}
+.q{width:46px;height:46px;border:0;border-radius:12px;background:var(--claro);font-weight:700;font-size:18px;cursor:pointer}.q:disabled{opacity:.35;cursor:default}
+.dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.fotos{display:flex;flex-wrap:wrap;gap:12px}.fotos figure{margin:0;width:136px}.fotos img{width:136px;height:136px;object-fit:cover;border-radius:14px;background:var(--claro);display:block}
+.fotos .m{display:flex;gap:6px;margin-top:6px}.fotos .m button{flex:1;height:44px;width:auto}
+.mais{width:136px;height:136px;border:2px dashed var(--azul);border-radius:14px;display:grid;place-items:center;text-align:center;cursor:pointer;padding:8px;position:relative;font-weight:600;font-size:15px}.mais input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer;margin:0;padding:0}.mais:focus-within{outline:3px solid var(--ciano)}
+.selo{background:var(--ciano);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:700}
+#barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--linha);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:flex-end;z-index:6}#barra p{margin-right:auto;font-size:14px;font-weight:600}
+ul{list-style:none;margin:0;padding:0}li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--linha)}li span{margin-right:auto}
+@media(max-width:760px){.corpo{display:block}nav{position:sticky;top:0;z-index:4;display:flex;overflow-x:auto;background:#fff;border-bottom:2px solid var(--linha);padding:8px 12px;height:auto}nav button{flex:none;padding:10px 14px}header{position:static}#barra{flex-wrap:wrap}#barra p{flex:1 0 100%}#barra .b{flex:1}}
+</style>
+</head>
+<body>
+<div id="porta"><div style="width:min(420px,100%)"><img src="../img/logo.png" alt="LucasCell" width="800" height="203">
+<form id="entrar"><h1>Painel do site</h1>
+<label>Usuário<input id="login" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+<p class="erro" id="e1" role="alert"></p><button class="b">Entrar</button></form>
+<form id="criar" hidden><h1>Crie sua senha</h1><p>Primeiro acesso de <b id="quem"></b>. Escolha a senha que você vai usar a partir de agora.</p>
+<input id="login2" autocomplete="username" hidden>
+<label>Nova senha<input id="n1" type="password" autocomplete="new-password" minlength="8" maxlength="64" required></label>
+<label>Repita a senha<input id="n2" type="password" autocomplete="new-password" maxlength="64" required></label>
+<p class="nota">Use pelo menos 8 caracteres.</p><p class="erro" id="e2" role="alert"></p><button class="b">Salvar e entrar</button></form>
+</div></div>
+<div id="painel" hidden>
+<header><img src="../img/logo.png" alt="LucasCell" width="800" height="203"><span id="nome"></span><button class="b s" id="sair" type="button">Sair</button></header>
+<div class="corpo"><nav id="abas" aria-label="Áreas do painel"></nav><main id="tela"></main></div>
+<div id="barra"><p id="estado" role="status"></p><button class="b s" id="ver" type="button">Ver prévia</button><button class="b" id="salvar" type="button">Publicar</button></div>
+</div>
+<script src="../conteudo.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),E=lcEsc;
+let tk=null,P=null,C=null,aba='lojas',sujo=false;
+try{tk=localStorage.getItem('lc_token')}catch{}
+const guarda=t=>{tk=t;try{t?localStorage.setItem('lc_token',t):localStorage.removeItem('lc_token')}catch{}};
+const chama=async(f,d={})=>{const r=await lcApi(f,{p_token:tk,...d});if(r?.erro==='sessao'){guarda(null);$('painel').hidden=true;$('porta').hidden=false;$('e1').textContent='Sua sessão terminou. Entre de novo.';throw new Error('Sua sessão terminou.')}return r};
+
+// ---- entrada
+let conv=null;
+const leLink=()=>{const h=location.hash.match(/^#acesso-([a-z0-9._-]+)-([0-9a-f]{36})$/);if(!h)return false;conv={login:h[1],codigo:h[2]};history.replaceState(null,'',location.pathname);
+ $('entrar').hidden=true;$('criar').hidden=false;$('quem').textContent=conv.login;$('login2').value=conv.login;$('painel').hidden=true;$('porta').hidden=false;return true};
+const envia=(id,er,f)=>$(id).addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('.b');b.disabled=true;$(er).textContent='';try{await f()}catch(x){$(er).textContent=x.message}b.disabled=false});
+envia('entrar','e1',async()=>{const r=await lcApi('lc_entrar',{p_login:$('login').value,p_senha:$('senha').value});if(r.erro)throw new Error(r.erro);$('senha').value='';guarda(r.token);await abre()});
+envia('criar','e2',async()=>{if($('n1').value!==$('n2').value)throw new Error('As duas senhas não são iguais.');
+ const r=await lcApi('lc_primeiro_acesso',{p_login:conv.login,p_codigo:conv.codigo,p_senha:$('n1').value});if(r.erro)throw new Error(r.erro);$('n1').value=$('n2').value='';$('criar').hidden=true;$('entrar').hidden=false;guarda(r.token);await abre()});
+$('sair').addEventListener('click',async()=>{if(sujo&&!$('sair').dataset.c){$('sair').dataset.c=1;$('sair').textContent='Sair sem publicar?';setTimeout(()=>{delete $('sair').dataset.c;$('sair').textContent='Sair'},4000);return}
+ sujo=false;try{await lcApi('lc_sair',{p_token:tk})}catch{}guarda(null);location.reload()});
+async function abre(){P=await chama('lc_painel');C=lcJunta(P.dados);sujo=false;$('porta').hidden=true;$('painel').hidden=false;$('nome').textContent=P.nome;desenha()}
+
+// ---- telas
+const ABAS={lojas:'Lojas',textos:'Textos',servicos:'Serviços',acessorios:'Acessórios',duvidas:'Dúvidas',fotos:'Fotos',versoes:'Versões',acesso:'Acesso'};
+const ROT={hero_titulo:'Título principal',hero_texto:'Texto do topo',serv_titulo:'Serviços: título',serv_texto:'Serviços: texto',serv_mais:'Serviços: frase final',banc_titulo:'Bancada: título',banc_texto:'Bancada: texto',orc_titulo:'Orçamento: título',passo1_titulo:'Passo 1: título',passo1_texto:'Passo 1: texto',passo2_titulo:'Passo 2: título',passo2_texto:'Passo 2: texto',passo3_titulo:'Passo 3: título',passo3_texto:'Passo 3: texto',ace_titulo:'Acessórios: título',ace_texto:'Acessórios: texto',usa_titulo:'Usados: título',vender_titulo:'Vender: título',vender_texto:'Vender: texto',comprar_titulo:'Comprar: título',comprar_texto:'Comprar: texto',lojas_titulo:'Lojas: título',duv_titulo:'Dúvidas: título',fim_titulo:'Chamada final',rodape:'Rodapé',instagram:'Usuário do Instagram (sem @)'};
+const LONGO=/_texto|serv_mais|resposta|info|horario|^texto$/;
+const campo=(cam,r,v,x='')=>{const k=cam.split('.').pop();return `<label>${r}${LONGO.test(k)?`<textarea data-c="${cam}" maxlength="1200" ${x}>${E(v)}</textarea>`:`<input data-c="${cam}" value="${E(v)}" maxlength="200" ${x}>`}</label>`};
+const ordem=(l,i,n,min=1)=>`<button type="button" class="q" data-a="sobe" data-l="${l}" data-i="${i}" aria-label="Subir"${i?'':' disabled'}>↑</button><button type="button" class="q" data-a="desce" data-l="${l}" data-i="${i}" aria-label="Descer"${i<n-1?'':' disabled'}>↓</button><button type="button" class="b r" data-a="tira" data-l="${l}" data-i="${i}"${n>min?'':' disabled'}>Excluir</button>`;
+const foto=(f,cam)=>`<div class="fotos"><figure><img ${lcFoto(f,'../')} alt="Foto atual"></figure><label class="mais">Trocar foto<input type="file" accept="image/*" data-f="${cam}"></label></div>`;
+const T={
+lojas:()=>`<div><h2>Lojas</h2><p>A primeira loja é a prioritária: aparece antes e já vem marcada no orçamento, desde que tenha WhatsApp.</p></div>`+C.lojas.map((l,i,a)=>`<section class="card"><div class="topo"><h3>${E(l.nome)||'Nova loja'}</h3>${i?'':'<span class="selo">Prioritária</span>'}${ordem('lojas',i,a.length)}</div>
+<div class="dois">${campo(`lojas.${i}.nome`,'Nome da loja',l.nome)}${campo(`lojas.${i}.whatsapp`,'WhatsApp com DDD',lcMostraZap(l.whatsapp)||l.whatsapp,'inputmode="tel" placeholder="(27) 99999-9999"')}${campo(`lojas.${i}.endereco`,'Endereço',l.endereco)}${campo(`lojas.${i}.cidade`,'Cidade, estado e CEP',l.cidade)}${campo(`lojas.${i}.referencia`,'Ponto de referência',l.referencia)}</div>
+${campo(`lojas.${i}.horario`,'Horário de funcionamento',l.horario,'placeholder="Segunda a sexta, 9h às 18h"')}${campo(`lojas.${i}.info`,'Mais informações da loja',l.info,'placeholder="Formas de pagamento, estacionamento, avisos..."')}
+<div><b>Fotos da loja</b><div class="fotos" style="margin-top:8px">${l.fotos.map((f,j)=>`<figure><img ${lcFoto(f,'../')} alt="Foto ${j+1}"><div class="m"><button type="button" class="q" data-a="capa" data-i="${i}" data-j="${j}" aria-label="Passar para a frente"${j?'':' disabled'}>←</button><button type="button" class="q" data-a="semfoto" data-i="${i}" data-j="${j}" aria-label="Tirar foto">✕</button></div></figure>`).join('')}${l.fotos.length<8?`<label class="mais">Adicionar foto<input type="file" accept="image/*" multiple data-f="lojas.${i}.fotos"></label>`:''}</div></div></section>`).join('')+(C.lojas.length<6?'<button type="button" class="b s" data-a="nova" data-l="lojas">Adicionar loja</button>':''),
+textos:()=>`<h2>Textos do site</h2><div class="card">${Object.keys(ROT).map(k=>campo('textos.'+k,ROT[k],C.textos[k])).join('')}</div>`,
+servicos:()=>`<div><h2>Serviços</h2><p>Também são as opções do orçamento.</p></div>`+C.servicos.map((s,i,a)=>`<section class="card"><div class="topo"><h3>${E(s.titulo)||'Novo serviço'}</h3>${ordem('servicos',i,a.length)}</div>${foto(s.foto,`servicos.${i}.foto`)}<div class="dois">${campo(`servicos.${i}.titulo`,'Problema',s.titulo)}${campo(`servicos.${i}.servico`,'Nome do serviço',s.servico)}</div>${campo(`servicos.${i}.texto`,'Descrição',s.texto)}</section>`).join('')+(C.servicos.length<12?'<button type="button" class="b s" data-a="nova" data-l="servicos">Adicionar serviço</button>':''),
+acessorios:()=>`<h2>Acessórios</h2>`+C.acessorios.map((s,i,a)=>`<section class="card"><div class="topo"><h3>${E(s.nome)||'Novo acessório'}</h3>${ordem('acessorios',i,a.length)}</div>${foto(s.foto,`acessorios.${i}.foto`)}${campo(`acessorios.${i}.nome`,'Nome',s.nome)}</section>`).join('')+(C.acessorios.length<12?'<button type="button" class="b s" data-a="nova" data-l="acessorios">Adicionar acessório</button>':''),
+duvidas:()=>`<h2>Dúvidas frequentes</h2>`+C.duvidas.map((s,i,a)=>`<section class="card"><div class="topo"><h3>Pergunta ${i+1}</h3>${ordem('duvidas',i,a.length)}</div>${campo(`duvidas.${i}.pergunta`,'Pergunta',s.pergunta)}${campo(`duvidas.${i}.resposta`,'Resposta',s.resposta)}</section>`).join('')+(C.duvidas.length<20?'<button type="button" class="b s" data-a="nova" data-l="duvidas">Adicionar pergunta</button>':''),
+fotos:()=>`<div><h2>Outras fotos</h2><p>As fotos das lojas, dos serviços e dos acessórios ficam em cada área.</p></div>`+[['bancada1','Bancada: primeira foto'],['bancada2','Bancada: segunda foto'],['usados','Compra e venda de usados']].map(([k,r])=>`<section class="card"><h3>${r}</h3>${foto(C.fotos[k],'fotos.'+k)}</section>`).join(''),
+versoes:()=>`<div><h2>Versões anteriores</h2><p>Abra uma versão, confira na prévia e publique para voltar a ela.</p></div><ul>${P.historico.map(h=>`<li><span>${new Date(h.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}${h.por?' · '+E(h.por):' · original'}</span><button type="button" class="b s" data-a="volta" data-i="${h.versao}">Abrir</button></li>`).join('')||'<li>Nenhuma versão anterior ainda.</li>'}</ul>`,
+acesso:()=>`<h2>Acesso</h2><form class="card" id="troca"><h3>Trocar minha senha</h3><input autocomplete="username" value="${E(P.login)}" hidden><label>Senha atual<input id="s0" type="password" autocomplete="current-password" required></label><div class="dois"><label>Nova senha<input id="s1" type="password" autocomplete="new-password" minlength="8" maxlength="64" required></label><label>Repita a nova senha<input id="s2" type="password" autocomplete="new-password" required></label></div><p class="erro" id="e3" role="alert"></p><button class="b">Trocar senha</button></form>
+<section class="card"><h3>Administradores</h3><ul>${P.admins.map(a=>`<li><span><b>${E(a.nome)}</b> (${E(a.login)})<br><small>${a.ativo?'Senha criada':'Ainda não fez o primeiro acesso'}</small></span>${a.login===P.login?'<small>Você</small>':`<button type="button" class="b s" data-a="link" data-l="${E(a.login)}">Gerar novo link de acesso</button>`}</li>`).join('')}</ul><p class="nota">Se o outro administrador esquecer a senha, gere um link e mande só para ele. O link vale 7 dias e funciona uma vez.</p><div id="novo" hidden><label>Link<input id="novolink" readonly></label><button type="button" class="b" style="margin-top:10px" data-a="copia">Copiar link</button></div></section>`};
+function desenha(){$('abas').innerHTML=Object.entries(ABAS).map(([k,r])=>`<button type="button" data-aba="${k}" aria-current="${k===aba}">${r}</button>`).join('');$('tela').innerHTML=T[aba]();lcCarregaFotos($('tela'));estado()}
+function estado(t){$('estado').textContent=t||(sujo?'Há mudanças não publicadas.':P.versao?'Tudo publicado.':'Site com o conteúdo original.');$('salvar').disabled=!sujo}
+const mudou=()=>{sujo=true;estado()};
+const poe=(cam,v)=>{const p=cam.split('.'),u=p.pop();p.reduce((o,k)=>o[k],C)[u]=v};
+
+$('abas').addEventListener('click',e=>{const b=e.target.closest('[data-aba]');if(b){aba=b.dataset.aba;desenha();scrollTo(0,0);$('abas').querySelector('[aria-current=true]').scrollIntoView({inline:'center',block:'nearest'})}});
+$('tela').addEventListener('input',e=>{const c=e.target.dataset.c;if(c){poe(c,e.target.value);mudou()}});
+$('tela').addEventListener('change',async e=>{const c=e.target.dataset.f;if(!c)return;const fs=[...e.target.files];e.target.disabled=true;
+ try{for(const f of fs){estado('Enviando foto...');const r=await chama('lc_foto_enviar',{p_dados:await reduz(f)});if(r.erro)throw new Error(r.erro);
+  if(c.endsWith('.fotos')){const l=C.lojas[c.split('.')[1]].fotos;if(l.length<8)l.push('db:'+r.id)}else poe(c,'db:'+r.id);sujo=true}desenha()}catch(x){desenha();estado(x.message)}});
+async function reduz(f){let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{throw new Error('Não consegui abrir essa foto. Use JPG, PNG ou WEBP.')}
+ for(const [lado,q] of[[1400,.82],[1100,.75],[800,.7]]){const k=Math.min(1,lado/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',q);if(d.length<880000)return d}throw new Error('Essa foto é pesada demais.')}
+const NOVO={lojas:()=>({id:'loja-'+Date.now().toString(36),nome:'',endereco:'',cidade:'',referencia:'',whatsapp:'',horario:'',info:'',fotos:[]}),servicos:()=>({titulo:'',texto:'',servico:'',foto:'img/tela.jpg'}),acessorios:()=>({nome:'',foto:'img/capinhas.jpg'}),duvidas:()=>({pergunta:'',resposta:''})};
+$('tela').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const {a,l,i,j}=b.dataset,L=C[l],n=+i;
+ if(a==='sobe'||a==='desce'){const k=a==='sobe'?n-1:n+1;[L[n],L[k]]=[L[k],L[n]]}
+ else if(a==='tira'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmar?';setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Excluir'}},4000);return}L.splice(n,1)}
+ else if(a==='nova')L.push(NOVO[l]());
+ else if(a==='capa'){const f=C.lojas[n].fotos;[f[+j],f[j-1]]=[f[j-1],f[+j]]}
+ else if(a==='semfoto')C.lojas[n].fotos.splice(+j,1);
+ else if(a==='volta'){try{const r=await chama('lc_versao',{p_versao:n});C=lcJunta(r.dados);aba='lojas'}catch(x){return estado(x.message)}}
+ else if(a==='link'){try{const r=await chama('lc_novo_link',{p_login:l});if(r.erro)throw new Error(r.erro);$('novo').hidden=false;$('novolink').value=`${location.origin}${location.pathname}#acesso-${l}-${r.codigo}`}catch(x){estado(x.message)}return}
+ else if(a==='copia'){try{await navigator.clipboard.writeText($('novolink').value);b.textContent='Copiado'}catch{$('novolink').select()}return}
+ mudou();desenha();if(a==='nova')$('tela').querySelectorAll('.card:last-of-type input[data-c]')[0]?.focus()});
+$('tela').addEventListener('submit',async e=>{if(e.target.id!=='troca')return;e.preventDefault();const er=t=>$('e3').textContent=t;er('');if($('s1').value!==$('s2').value)return er('As duas senhas não são iguais.');
+ try{const r=await chama('lc_trocar_senha',{p_atual:$('s0').value,p_nova:$('s1').value});if(r.erro)return er(r.erro);e.target.reset();estado('Senha trocada.')}catch(x){er(x.message)}});
+$('ver').addEventListener('click',()=>{try{localStorage.setItem('lc_previa',JSON.stringify(C));open('../?previa=1','_blank')}catch{estado('Este navegador não abriu a prévia.')}});
+$('salvar').addEventListener('click',async()=>{
+ const ruim=C.lojas.find(l=>l.whatsapp.trim()&&!lcZap(l.whatsapp));if(ruim)return estado(`Confira o WhatsApp de ${ruim.nome||'uma loja'}: use DDD e número.`);
+ if(C.lojas.some(l=>!l.nome.trim()))return estado('Dê um nome para cada loja.');
+ if(C.servicos.some(s=>!s.servico.trim()))return estado('Preencha o nome de cada serviço.');
+ C.lojas.forEach(l=>l.whatsapp=lcZap(l.whatsapp));$('salvar').disabled=true;estado('Publicando...');$('salvar').disabled=true;
+ try{const r=await chama('lc_salvar',{p_dados:C,p_versao:P.versao});
+  if(r.erro==='conflito'){return estado(`${r.por||'Outro administrador'} publicou mudanças depois que você abriu o painel. Copie o que precisar e recarregue a página.`)}
+  if(r.erro)throw new Error(r.erro);P=await chama('lc_painel');sujo=false;desenha();estado('Publicado. O site já está atualizado.')}catch(x){estado(x.message)}});
+addEventListener('beforeunload',e=>{if(sujo)e.preventDefault()});
+addEventListener('hashchange',leLink);
+if(!leLink()&&tk)abre().catch(x=>{if(tk)$('e1').textContent=x.message});
+}
+</script>
+</body>
+</html>
