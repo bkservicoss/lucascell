@@ -88,6 +88,7 @@ lucascell/
 ├── conteudo.js     conteúdo padrão e ligação com o banco
 ├── admin/          Área do Administrador
 ├── supabase/       SQL das tabelas e funções lc_*
+├── favicon.ico     ícone da aba (as duas ferramentas da logo)
 ├── assets/         logo, ícones, prévia do link e fonte Montserrat
 ├── img/            fotos da loja
 ├── CNAME           domínio lucascell.com.br (não apagar)

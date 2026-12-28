@@ -13,6 +13,7 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - `admin/index.html`: Área do Administrador, pensada primeiro para celular. Prévia em `/?previa=1` (só no aparelho de quem edita).
 - `supabase/001_painel.sql`: tabelas e funções `lc_*` no banco da BK (projeto `nmrxdymgxqlgrgeizgso`, esquema `public`).
 - `assets/`: logo do README, `favicon.png`, `icone-180.png`, `og-lucascell.jpg` (prévia 1200 × 630) e `montserrat.woff2`.
+- `favicon.ico`: ícone da aba, só com as duas ferramentas da logo (chave de fenda e ferro de solda). Ao trocar, aumentar o `?v=` no `index.html` e no `admin/index.html`.
 - `img/`: `logo.png` (branca, fundo transparente) e fotos da loja.
 - `CNAME`: domínio (não apagar). `.nojekyll`: publica os arquivos como estão.
 
