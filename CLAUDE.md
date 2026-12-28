@@ -1,0 +1,38 @@
+# LucasCell (site): instruções para o Claude
+
+Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em Jardim Camburi (Vitória) e Jardim Carapina (Serra). Endereço: https://lucascell.com.br/. Projeto privado da **BK Serviços & Sistemas**.
+
+## Como o dono trabalha
+- **Não instala nada no computador.** Tudo na nuvem: edições por aqui ou pelo navegador no GitHub.
+- Fala português do Brasil. Textos do site, README e commits em português.
+- Prefere passo a passo curto, com o caminho exato dos menus, e decisões em checklist com opções clicáveis.
+
+## Mapa
+- `index.html`: página completa, com estilos e script. No script: `WHATSAPP` (número), `S` (serviços), `M` (marcas), `D` (opções do orçamento) e `Q` (dúvidas).
+- `assets/`: logo do README, `favicon.png`, `icone-180.png`, `og-lucascell.jpg` (prévia 1200 × 630) e `montserrat.woff2`.
+- `img/`: `logo.png` (branca, fundo transparente) e fotos da loja.
+- `CNAME`: domínio (não apagar). `.nojekyll`: publica os arquivos como estão.
+
+## Como publicar
+- GitHub Pages pela branch `main`, pasta raiz. Não há compilação nem workflow: cada commit na `main` publica.
+
+## Regras
+- **Link para a BK:** a barra superior leva **"BK Serviços ↗"** para `https://bkservicoss.com.br/`, com `target="_blank" rel="noopener"`, no computador e no celular.
+- **Link de divulgação para WhatsApp:** tags `og:`/`twitter:` escritas no `index.html`, com imagem 1200 × 630 de endereço completo. A edição pela Área da Equipe ainda não foi incluída, por escolha do dono.
+- **Só publicar o que a loja confirmou.** Prazo, garantia, busca e entrega, horário, pagamento e avaliações estão fora do site até a confirmação. Não inventar depoimentos nem números.
+- As fotos do comparador são de aparelhos diferentes: manter o aviso no rodapé.
+- Nunca dizer que a BK é MEI.
+- Testar em 360 e 390 px de largura e com `prefers-reduced-motion`. Sem Google Fonts.
+
+## Identidade visual
+- Índigo `#2e3192`, índigo escuro `#1b1d63`, ciano `#19b9f5`, ciano claro `#8fe3ff`; verde `#0c7a3d` só nos botões de WhatsApp e orçamento. Fonte Montserrat.
+- Logo do Instagram (chave de fenda e ferro de solda). Não esticar nem redesenhar.
+
+## Segurança
+- Repositório público: nunca versionar tokens, chaves ou `.env`. Se o dono colar um token no chat, não usar e orientar a gerar outro e salvar nos Secrets.
+
+## README
+- Manter o padrão BK (logo, selos, Sumário, tabelas, estrutura, pendências e rodapé) e atualizar a cada mudança.
+
+## Repositórios novos
+- Sempre que o dono criar um repositório novo, perguntar se ele quer criar o `CLAUDE.md` e se os sites entram no BK Serviços HUB.
