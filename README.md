@@ -55,6 +55,7 @@ HTML, CSS e JavaScript puros · GitHub Pages</p>
 | Acessórios e usados | Produtos e compra e venda de aparelhos |
 | Lojas | Endereços e rotas |
 | Dúvidas | Perguntas frequentes |
+| Rodapé | Lojas, contatos e a linha padrão da BK: direitos reservados e "Desenvolvido por BK Serviços & Sistemas" |
 
 ## 4. Configuração
 

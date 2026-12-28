@@ -34,6 +34,7 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - **Link para a BK:** a barra superior leva **"BK Serviços ↗"** para `https://bkservicoss.com.br/`, com `target="_blank" rel="noopener"`, no computador e no celular.
 - **Link de divulgação para WhatsApp:** tags `og:`/`twitter:` escritas no `index.html`, com imagem 1200 × 630 de endereço completo. A edição pela Área da Equipe ainda não foi incluída, por escolha do dono.
 - **Só publicar o que a loja confirmou.** Prazo, garantia, busca e entrega, horário, pagamento e avaliações estão fora do site até a confirmação. Não inventar depoimentos nem números.
+- **Rodapé (padrão de todo site da BK):** a última linha é `© <ano> <nome do cliente>. Todos os direitos reservados. | Desenvolvido por BK Serviços & Sistemas`, com link para `https://bkservicoss.com.br/`. O ano se atualiza sozinho.
 - As fotos do comparador são de aparelhos diferentes: manter o aviso no rodapé.
 - Nunca dizer que a BK é MEI.
 - Testar em 360 e 390 px de largura e com `prefers-reduced-motion`. Sem Google Fonts.

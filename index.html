@@ -185,7 +185,8 @@ summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:30px;c
 .duv .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px}
 .fim{background:var(--ciano)}.fim .w{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 footer{background:var(--noite);color:#dbe4ff;font-size:16px;padding-block:44px 90px}footer .w{display:grid;gap:22px}footer .marca{color:#fff}
-footer small{font-size:14px;max-width:80ch}
+footer small{font-size:14px;max-width:80ch}.direitos{border-top:1px solid #4a4eb5;padding-top:20px;font-size:15px;max-width:none}.direitos>span{display:inline-block}
+@media(max-width:600px){.direitos .sep{display:none}.direitos>span{display:block}}
 @media(max-width:760px){.uns,.duv .w{grid-template-columns:minmax(0,1fr)}.fim .btn,.loja .btn{width:100%}}
 </style>
 
@@ -202,7 +203,7 @@ footer small{font-size:14px;max-width:80ch}
 <a class="marca" href="#topo"><img src="img/logo.png" width="800" height="203" alt="LucasCell"></a>
 <p><span data-t="rodape">Manutenção de celulares e tablets</span><br><span id="pe-lojas"></span>Instagram <a data-insta href="https://www.instagram.com/lucas.cell__/" target="_blank" rel="noopener">@lucas.cell__</a></p>
 <small>Empresa independente. Os nomes das marcas servem apenas para identificar os aparelhos. As fotos do comparador são de aparelhos diferentes.</small>
-<small>Site por <a href="https://bkservicoss.com.br/" target="_blank" rel="noopener">BK Serviços</a></small>
+<p class="direitos"><span>© <span id="ano">2026</span> LucasCell. Todos os direitos reservados.</span> <span class="sep" aria-hidden="true">|</span> <span>Desenvolvido por <a href="https://bkservicoss.com.br/" target="_blank" rel="noopener">BK Serviços &amp; Sistemas</a></span></p>
 </div></footer>
 <dialog id="escolha" aria-labelledby="esc-t"><h2 id="esc-t">Qual loja você quer chamar?</h2><div id="esc-l"></div><button type="button" id="esc-f">Fechar</button></dialog>
 
@@ -258,6 +259,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-z]');if(!a
  $('esc-l').innerHTML=L.map(l=>`<a target="_blank" rel="noopener" href="${E(link(l,a.dataset.z))}">${E(l.nome)}<small>${lcMostraZap(l.whatsapp)}</small></a>`).join('');$('escolha').showModal()});
 $('esc-f').addEventListener('click',()=>$('escolha').close());
 $('escolha').addEventListener('click',e=>{if(e.target===$('escolha')||e.target.closest('a'))$('escolha').close()});
+$('ano').textContent=Math.max(2026,new Date().getFullYear());
 $('compara').addEventListener('input',e=>$('fone').style.setProperty('--p',e.target.value+'%'));
 
 const le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
