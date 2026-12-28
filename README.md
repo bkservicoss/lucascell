@@ -29,7 +29,7 @@ HTML, CSS e JavaScript puros · GitHub Pages</p>
 |---|---|
 | Cliente | LucasCell, manutenção de celulares e tablets |
 | Endereço | https://lucascell.com.br/ |
-| Contato da loja | WhatsApp (27) 99778-3892 (Jardim Camburi) e Instagram [@lucas.cell__](https://www.instagram.com/lucas.cell__/) |
+| Contato da loja | WhatsApp (27) 99621-7117 (Jardim Carapina) e (27) 99778-3892 (Jardim Camburi); Instagram [@lucas.cell__](https://www.instagram.com/lucas.cell__/) |
 | Lojas | Jardim Camburi (Vitória) e Jardim Carapina (Serra) |
 | Desenvolvimento | BK Serviços &amp; Sistemas |
 
@@ -108,7 +108,7 @@ lucascell/
 
 - [ ] Ativar o GitHub Pages e apontar o DNS do domínio
 - [ ] Confirmar com a loja: endereço de Jardim Camburi, prazo, garantia, busca e entrega, horário e pagamento
-- [ ] Cadastrar no painel o WhatsApp e o horário de Jardim Carapina
+- [ ] Cadastrar no painel o horário das duas lojas
 - [ ] Incluir as avaliações reais do Google
 - [ ] Trocar a logo e as fotos pelas originais em alta qualidade
 
