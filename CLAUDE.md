@@ -19,6 +19,12 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 
 ## Como publicar
 - GitHub Pages pela branch `main`, pasta raiz. Não há compilação nem workflow: cada commit na `main` publica.
+- **O dono aprova antes:** nada vai para a `main` sem o "aprovado" dele no rascunho.
+  1. Fazer a mudança na branch `rascunho` e enviar a branch.
+  2. Atualizar o rascunho do Claude (https://claude.ai/artifact/EUfq7Rev3NAAD9XyRYhPfC) com a mesma versão e dizer o que mudou.
+  3. Só depois da aprovação dele, passar a `rascunho` para a `main`. A aprovação vale para o que está no rascunho naquele momento.
+- O rascunho acompanha o site: depois de publicar, os dois ficam iguais. Ele não tem o `/admin` nem lê o banco; se o conteúdo tiver mudado pelo painel, trazer essas mudanças para o rascunho.
+- O que é publicado pelo `/admin` entra direto no site: a aprovação ali é a prévia do próprio painel.
 
 ## Regras
 - **Painel sem botão no site:** o acesso é só por `/admin`. Administradores `admin01` e `iranlopes`, com as mesmas permissões; primeiro acesso por link de uso único.
