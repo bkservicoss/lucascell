@@ -21,6 +21,7 @@ const LC_PADRAO = {
     usa_titulo: 'Compra e venda de celulares usados',
     vender_titulo: 'Quero vender o meu', vender_texto: 'Mande o modelo, a memória e como está o aparelho.',
     comprar_titulo: 'Quero comprar um usado', comprar_texto: 'Diga o que procura e quanto quer gastar.',
+    ava_titulo: 'Quem já consertou com a gente', ava_link: '',
     lojas_titulo: 'Escolha a loja mais perto de você',
     duv_titulo: 'Dúvidas frequentes',
     fim_titulo: 'Seu celular pronto para usar de novo',
@@ -28,19 +29,19 @@ const LC_PADRAO = {
     instagram: 'lucas.cell__',
   },
   lojas: [ // a primeira é a prioritária
-    { id: 'carapina', nome: 'Jardim Carapina', endereco: 'Av. Porto Seguro, 207', cidade: 'Serra, ES', referencia: 'Em frente ao Banesfácil', whatsapp: '27996217117', horario: 'Segunda a sábado, 9h às 18h', info: '', fotos: ['img/fachada-carapina.jpg'] },
-    { id: 'camburi', nome: 'Jardim Camburi', endereco: 'Av. Judith Leão Castello Ribeiro, 320, Loja 2', cidade: 'Vitória, ES, 29090-720', referencia: '', whatsapp: '27997783892', horario: 'Segunda a sábado, 9h às 18h', info: '', fotos: ['img/fachada-camburi.jpg'] },
+    { id: 'carapina', nome: 'Jardim Carapina', endereco: 'Av. Porto Seguro, 207', cidade: 'Serra, ES', referencia: 'Em frente ao Banesfácil', whatsapp: '27996217117', horario: 'Segunda a sábado, 9h às 18h', info: '', fotos: ['img/fachada-carapina.webp'] },
+    { id: 'camburi', nome: 'Jardim Camburi', endereco: 'Av. Judith Leão Castello Ribeiro, 320, Loja 2', cidade: 'Vitória, ES, 29090-720', referencia: '', whatsapp: '27997783892', horario: 'Segunda a sábado, 9h às 18h', info: '', fotos: ['img/fachada-camburi.webp'] },
   ],
   servicos: [
-    { titulo: 'Tela quebrada', texto: 'Vidro trincado, mancha ou toque falhando.', servico: 'Troca de tela', foto: 'img/tela.jpg' },
-    { titulo: 'Bateria ruim', texto: 'Descarrega rápido, estufou ou desliga sozinho.', servico: 'Troca de bateria', foto: 'img/bateria.jpg' },
-    { titulo: 'Não carrega', texto: 'Cabo frouxo ou carga que vai e volta.', servico: 'Troca de conector de carga', foto: 'img/conector.jpg' },
-    { titulo: 'Tablet com defeito', texto: 'Vidro, toque ou tela do iPad e de outros tablets.', servico: 'Conserto de tablet', foto: 'img/tablet.jpg' },
+    { titulo: 'Tela quebrada', texto: 'Vidro trincado, mancha ou toque falhando.', servico: 'Troca de tela', foto: 'img/tela.webp' },
+    { titulo: 'Bateria ruim', texto: 'Descarrega rápido, estufou ou desliga sozinho.', servico: 'Troca de bateria', foto: 'img/bateria.webp' },
+    { titulo: 'Não carrega', texto: 'Cabo frouxo ou carga que vai e volta.', servico: 'Troca de conector de carga', foto: 'img/conector.webp' },
+    { titulo: 'Tablet com defeito', texto: 'Vidro, toque ou tela do iPad e de outros tablets.', servico: 'Conserto de tablet', foto: 'img/tablet.webp' },
   ],
   acessorios: [
-    { nome: 'Capinhas e películas', foto: 'img/capinhas.jpg' },
-    { nome: 'Caixas de som', foto: 'img/som.jpg' },
-    { nome: 'Smartwatches', foto: 'img/relogio.jpg' },
+    { nome: 'Capinhas e películas', foto: 'img/capinhas.webp' },
+    { nome: 'Caixas de som', foto: 'img/som.webp' },
+    { nome: 'Smartwatches', foto: 'img/relogio.webp' },
   ],
   duvidas: [
     { pergunta: 'Quais serviços vocês fazem?', resposta: 'Troca de tela, vidro, bateria, conector de carga, tampa traseira e carcaça, além de recondicionamento de tela original e conserto de tablets.' },
@@ -51,19 +52,20 @@ const LC_PADRAO = {
     { pergunta: 'Vocês buscam o aparelho?', resposta: 'Sim, buscamos e entregamos. Consulte a taxa no WhatsApp da loja.' },
     { pergunta: 'Qual a diferença entre tela incell e OLED?', resposta: 'A incell custa menos, mas tem cores menos vivas e toque menos sensível. A OLED fica mais próxima da original em cor e toque.' },
   ],
-  fotos: { bancada1: 'img/bancada.jpg', bancada2: 'img/placa.jpg', usados: 'img/usados.jpg' },
+  avaliacoes: [], // só avaliações reais do Google; vazia, a seção não aparece
+  fotos: { bancada1: 'img/bancada.webp', bancada2: 'img/placa.webp', usados: 'img/usados.webp' },
 };
 const lcJunta = d => ({ textos: { ...LC_PADRAO.textos, ...d?.textos }, fotos: { ...LC_PADRAO.fotos, ...d?.fotos },
-  ...Object.fromEntries(['lojas', 'servicos', 'acessorios', 'duvidas'].map(k => [k, structuredClone(Array.isArray(d?.[k]) ? d[k] : LC_PADRAO[k])])) });
+  ...Object.fromEntries(['lojas', 'servicos', 'acessorios', 'duvidas', 'avaliacoes'].map(k => [k, structuredClone(Array.isArray(d?.[k]) ? d[k] : LC_PADRAO[k])])) });
 async function lcApi(funcao, dados = {}) {
   const r = await fetch(`${LC_URL}/rest/v1/rpc/${funcao}`, { method: 'POST', headers: { apikey: LC_CHAVE, 'Content-Type': 'application/json', 'Content-Profile': 'public' }, body: JSON.stringify(dados), signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error('Sem resposta do servidor. Tente de novo.');
   const t = await r.text(); return t ? JSON.parse(t) : null;
 }
 const lcEsc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-// Fotos: "img/arquivo.jpg" (do site) ou "db:<id>" (enviada pelo painel).
+// Fotos: "img/arquivo.webp" (do site; .jpg de versões antigas vira .webp) ou "db:<id>" (enviada pelo painel).
 const lcGuardadas = {};
-const lcFoto = (f, raiz = '') => /^img\/[\w.-]+$/.test(f) ? `src="${raiz}${f}"` : /^db:[0-9a-f-]{36}$/.test(f) ? (lcGuardadas[f] ? `src="${lcGuardadas[f]}"` : `data-foto="${f}"`) : '';
+const lcFoto = (f, raiz = '') => /^img\/[\w.-]+$/.test(f) ? `src="${raiz}${f.replace(/\.jpg$/, '.webp')}"` : /^db:[0-9a-f-]{36}$/.test(f) ? (lcGuardadas[f] ? `src="${lcGuardadas[f]}"` : `data-foto="${f}"`) : '';
 function lcCarregaFotos(onde = document) {
   onde.querySelectorAll('img[data-foto]').forEach(async m => {
     const f = m.dataset.foto; m.removeAttribute('data-foto');

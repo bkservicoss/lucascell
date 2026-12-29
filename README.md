@@ -38,6 +38,9 @@ HTML, CSS e JavaScript puros · Cloudflare</p>
 | Parte | Estado |
 |---|---|
 | Página inicial | Pronta |
+| Fotos em WebP (metade do peso) | Pronta |
+| Dados das lojas para o Google, `robots.txt` e `sitemap.xml` | Pronto |
+| Avaliações do Google (seção escondida até haver avaliação no painel) | Aguardando avaliações reais |
 | Prévia do link (tags `og:`/`twitter:` e `site/assets/og-lucascell.jpg`) | Pronta |
 | Link para a BK Serviços, só no rodapé ("Desenvolvido por") | Pronto |
 | Área do Administrador (`/admin`) | Pronta; tabelas criadas no banco da BK em 28/12/2026 |
@@ -94,7 +97,8 @@ lucascell/
 │   ├── _headers          proteções do navegador (Cloudflare)
 │   ├── favicon.ico       ícone da aba (as duas ferramentas da logo)
 │   ├── assets/           ícones, prévia do link e fonte Montserrat
-│   └── img/              logo e fotos da loja
+│   ├── img/              logo e fotos da loja (WebP)
+│   └── robots.txt, sitemap.xml   para os buscadores
 ├── wrangler.jsonc        diz ao Cloudflare o que publicar
 ├── supabase/             SQL das tabelas e funções lc_*
 ├── logo-lucascell.png    logo deste README
@@ -116,7 +120,7 @@ lucascell/
 - [x] Conectar o repositório ao Cloudflare (Workers, arquivos estáticos da pasta `site`)
 - [x] Trocar os servidores DNS no Registro.br e ligar `lucascell.com.br` e `www` ao Cloudflare
 - [ ] Desligar o GitHub Pages e deixar o repositório privado
-- [ ] Incluir as avaliações reais do Google
+- [ ] Cadastrar as avaliações reais do Google (painel, área *Avaliações*)
 - [ ] Trocar a logo e as fotos pelas originais em alta qualidade
 
 ---
