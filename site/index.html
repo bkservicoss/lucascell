@@ -29,6 +29,7 @@
 <script type="application/ld+json" id="dados"></script>
 <style>
 @font-face{font-family:Montserrat;src:url(assets/montserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Montserrat;src:url(assets/montserrat-italico.woff2) format('woff2');font-style:italic;font-weight:700;font-display:swap}
 :root{color-scheme:light;--azul:#2e3192;--noite:#1b1d63;--ciano:#19b9f5;--sol:#8fe3ff;--ink:#16184f;--zap:#0c7a3d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -79,9 +80,8 @@ nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--noit
 .dica{position:absolute;bottom:90px;left:0;right:0;text-align:center;font-weight:600;font-size:15px;pointer-events:none}
 .dica span{background:var(--noite);padding:7px 14px;border-radius:9px}
 @media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero .btn{width:100%}}
-.faixa{background:var(--ciano);color:var(--ink);overflow:hidden;position:relative;padding-block:14px;font:700 18px/1.2 Montserrat,Arial,sans-serif}
+.faixa{background:var(--ciano);color:var(--ink);overflow:hidden;position:relative;padding-block:14px;font:italic 700 18px/1.2 Montserrat,Arial,sans-serif}
 .faixa div{display:flex;width:max-content;animation:anda 26s linear infinite}.faixa span{padding-inline:26px;white-space:nowrap}
-.faixa.par div{animation-play-state:paused}.faixa button{position:absolute;right:0;top:0;bottom:0;width:52px;padding:14px;border:0;background:var(--noite);color:#fff;cursor:pointer}.faixa :focus-visible{outline-offset:-4px}@media (prefers-reduced-motion:reduce){.faixa button{display:none}}
 @keyframes anda{to{transform:translateX(-50%)}}
 </style>
 <header><div class="w">
@@ -108,7 +108,7 @@ nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--noit
 <div class="dica"><span>Arraste para comparar</span></div>
 </div>
 </div></section>
-<div class="faixa"><div id="faixa" aria-hidden="true"></div><button type="button" id="pausa" aria-label="Pausar a faixa de serviços"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/></svg></button></div>
+<div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
 
 <style>
 .serv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
@@ -287,7 +287,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-z]');if(!a
 $('esc-f').addEventListener('click',()=>$('escolha').close());
 $('escolha').addEventListener('click',e=>{if(e.target===$('escolha')||e.target.closest('a'))$('escolha').close()});
 $('ano').textContent=Math.max(2026,new Date().getFullYear());
-$('pausa').addEventListener('click',e=>{const b=e.currentTarget,v=b.parentElement.classList.toggle('par');b.setAttribute('aria-label',v?'Continuar a faixa de serviços':'Pausar a faixa de serviços');b.querySelector('path').setAttribute('d',v?'M8 5l10 7-10 7z':'M8 5v14M16 5v14')});
 $('compara').addEventListener('input',e=>$('fone').style.setProperty('--p',e.target.value+'%'));
 
 const le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};

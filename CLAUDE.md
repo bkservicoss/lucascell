@@ -13,7 +13,7 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - `conteudo.js`: `LC_PADRAO` (conteúdo padrão), `lcApi` (funções do banco), fotos e telefone. Usado pelo site e pelo painel.
 - `admin/index.html`: Área do Administrador, pensada primeiro para celular. Menu embaixo no celular e lateral no computador. A prévia é o próprio site num quadro chamado `lcprevia`, que recebe o conteúdo por `postMessage`. O que não foi publicado fica guardado no aparelho.
 - `supabase/001_painel.sql`, `002_usuarios.sql` e `003_mudar_usuario.sql`: tabelas e funções `lc_*` no banco da BK (projeto `nmrxdymgxqlgrgeizgso`, esquema `public`).
-- `assets/`: `favicon.png`, `icone-180.png`, `og-lucascell.jpg` (prévia 1200 × 630) e `montserrat.woff2`.
+- `assets/`: `favicon.png`, `icone-180.png`, `og-lucascell.jpg` (prévia 1200 × 630), `montserrat.woff2` e `montserrat-italico.woff2` (peso 700, só na faixa).
 - `favicon.ico`: ícone da aba, só com as duas ferramentas da logo (chave de fenda e ferro de solda). Ao trocar, aumentar o `?v=` no `index.html` e no `admin/index.html`.
 - `img/`: `logo.png` (branca, fundo transparente) e fotos da loja em **WebP** (qualidade 80). `lcFoto` troca `.jpg` por `.webp`, para conteúdos salvos antes de 29/12/2026.
 - `robots.txt` e `sitemap.xml`: para os buscadores. Não citar o `/admin` neles.
@@ -40,6 +40,7 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - **Link de divulgação para WhatsApp:** tags `og:`/`twitter:` escritas no `index.html`, com imagem 1200 × 630 de endereço completo. A logo e a frase "Seu celular quebrou? A gente conserta!" ficam no centro (quadrado de 630 px), porque a miniatura do WhatsApp corta os lados. Ao trocar a imagem, aumentar o `?v=`. A edição pela Área da Equipe ainda não foi incluída, por escolha do dono.
 - **Só publicar o que a loja confirmou.** Confirmados pelo dono em 28/12/2026: conserto em até 40 min, 3 meses de garantia, busca e entrega com taxa, segunda a sábado das 9h às 18h, Pix, dinheiro e cartão (com parcelamento). Atendimento 24 horas segue fora. Não inventar depoimentos nem números.
 - **Rodapé (padrão de todo site da BK):** a última linha é `© <ano> <nome do cliente>. Todos os direitos reservados. | Desenvolvido por BK Serviços & Sistemas`, com link para `https://bkservicoss.com.br/`. O ano se atualiza sozinho.
+- **Faixa azul de serviços:** em itálico e sempre andando, sem botão de pausa, por decisão do dono (29/12/2026). Só para quando o aparelho pede menos movimento.
 - As fotos do comparador são de aparelhos diferentes: manter o aviso no rodapé.
 - Nunca dizer que a BK é MEI.
 - Testar em 360 e 390 px de largura e com `prefers-reduced-motion`. Sem Google Fonts.
