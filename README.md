@@ -41,6 +41,7 @@ HTML, CSS e JavaScript puros · Cloudflare</p>
 | Fotos em WebP (metade do peso) | Pronta |
 | Dados das lojas para o Google, `robots.txt` e `sitemap.xml` | Pronto |
 | Medição de visitas e orçamentos, sem identificar ninguém (`supabase/004_visitas.sql`) | Pronta |
+| Visitas: calendário do ano, período de X a Y, diagnóstico, origem, etapas do orçamento, horários, planilha, PDF e links de divulgação (`site/admin/visitas.js` e `supabase/005_diagnostico.sql`) | No rascunho, aguardando aprovação |
 | Razão social e CNPJ no rodapé | Pronto |
 | Avaliações do Google (seção escondida até haver avaliação no painel) | Aguardando avaliações reais |
 | Prévia do link (tags `og:`/`twitter:` e `site/assets/og-lucascell.jpg`) | Pronta |
@@ -84,7 +85,7 @@ O conteúdo é editado em **lucascell.com.br/admin** (sem botão no site). O pai
 | Onde fica | O quê |
 |---|---|
 | `site/conteudo.js` | Conteúdo padrão (vale até a primeira publicação no painel e se o banco estiver fora do ar) |
-| Banco da BK, tabelas `lc_*` | Conteúdo publicado, versões, fotos e administradores (`supabase/001_painel.sql`, `002_usuarios.sql`, `003_mudar_usuario.sql` e `004_visitas.sql`). O superadministrador e os administradores principais trocam nomes de usuário em *Acesso*; ninguém além do superadministrador mexe no acesso dele |
+| Banco da BK, tabelas `lc_*` | Conteúdo publicado, versões, fotos e administradores (`supabase/001_painel.sql`, `002_usuarios.sql`, `003_mudar_usuario.sql`, `004_visitas.sql` e `005_diagnostico.sql`). O superadministrador e os administradores principais trocam nomes de usuário em *Acesso*; ninguém além do superadministrador mexe no acesso dele |
 | `site/index.html` | Prévia do link do WhatsApp (tags `og:`), que não é editada pelo painel |
 
 ## 5. Estrutura do repositório
@@ -115,7 +116,7 @@ lucascell/
 - O repositório fica privado; mesmo assim, nunca guardar senhas, tokens ou chaves.
 - A chave em `conteudo.js` é a publicável. As tabelas não têm acesso direto: só as funções `lc_*` falam com elas.
 - Senhas ficam só como hash (bcrypt). Os links de primeiro acesso nunca entram no repositório.
-- O site não coleta nem guarda dados: o pedido de orçamento abre o WhatsApp do próprio visitante.
+- O site não guarda dados de quem visita: o pedido de orçamento abre o WhatsApp do próprio visitante. O banco recebe só somas por dia (visitas, origem, aparelho, hora, etapas do orçamento e contatos), sem IP, nome ou histórico.
 
 ## 7. Pendências
 

@@ -243,7 +243,7 @@ const cartaoLoja=l=>{const f=(l.fotos||[]).filter(x=>lcFoto(x)),z=lcMostraZap(l.
  return `<article><div class="${f.length?'tira'+(f.length>1?' v':''):'f p'}"${f.length>1?` tabindex="0" role="group" aria-label="Fotos da loja de ${E(l.nome)}"`:''}>${f.length?f.map(x=>`<img class="f" ${lcFoto(x)} width="1200" height="900" loading="lazy" alt="Loja de ${E(l.nome)}">`).join(''):'<svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#fones)"/></svg><img src="img/logo.png" width="800" height="203" alt="">'}</div>
 <div class="c"><h3>${E(l.nome)}</h3><address>${[l.endereco,l.referencia,l.cidade].filter(Boolean).map(E).join('<br>')}</address>
 <dl>${l.horario?`<div><dt>Horário</dt><dd>${E(l.horario)}</dd></div>`:''}${z?`<div><dt>WhatsApp</dt><dd>${z}</dd></div>`:''}${l.info?`<div><dt>Sobre esta loja</dt><dd>${E(l.info)}</dd></div>`:''}</dl>
-<div class="bts">${z?`<a class="btn z" target="_blank" rel="noopener" href="${E(link(l,`Olá! Vim pelo site da LucasCell. Quero falar com a loja de ${l.nome}.`))}">Chamar no WhatsApp</a>`:''}${l.endereco?`<a class="btn" target="_blank" rel="noopener" href="${E(rota(l))}">Traçar rota</a>`:''}</div></div></article>`};
+<div class="bts">${z?`<a class="btn z" data-k="whatsapp" data-l="${E(l.id)}" target="_blank" rel="noopener" href="${E(link(l,`Olá! Vim pelo site da LucasCell. Quero falar com a loja de ${l.nome}.`))}">Chamar no WhatsApp</a>`:''}${l.endereco?`<a class="btn" data-k="rota" data-l="${E(l.id)}" target="_blank" rel="noopener" href="${E(rota(l))}">Traçar rota</a>`:''}</div></div></article>`};
 
 // avaliações: a seção só aparece quando há avaliação cadastrada no painel
 function avalia(c){const L=c.avaliacoes.filter(a=>a.nome.trim()&&a.texto.trim()),g=/^https:\/\/([\w-]+\.)*(google\.com(\.br)?|goo\.gl|g\.page)\//.test(c.textos.ava_link)?c.textos.ava_link:'';
@@ -267,7 +267,7 @@ function monta(c){C=c;
  $('faq').innerHTML=c.duvidas.map((q,i)=>`<details${i?'':' open'}><summary>${E(q.pergunta)}</summary><p>${E(q.resposta)}</p></details>`).join('');
  $('faixa').innerHTML=[...c.servicos.map(s=>s.servico),...c.acessorios.map(a=>a.nome)].map(x=>`<span>${E(x)}</span>`).join('').repeat(4);
  $('uns').innerHTML=c.lojas.map(cartaoLoja).join('');
- $('pe-lojas').innerHTML=c.lojas.map(l=>`<li>${E(l.nome)}${lcZap(l.whatsapp)?`: <a target="_blank" rel="noopener" aria-label="WhatsApp de ${E(l.nome)}, ${lcMostraZap(l.whatsapp)}" href="${E(link(l,`Olá! Vim pelo site da LucasCell. Quero falar com a loja de ${l.nome}.`))}">${lcMostraZap(l.whatsapp)}</a>`:''}</li>`).join('');
+ $('pe-lojas').innerHTML=c.lojas.map(l=>`<li>${E(l.nome)}${lcZap(l.whatsapp)?`: <a data-k="whatsapp" data-l="${E(l.id)}" target="_blank" rel="noopener" aria-label="WhatsApp de ${E(l.nome)}, ${lcMostraZap(l.whatsapp)}" href="${E(link(l,`Olá! Vim pelo site da LucasCell. Quero falar com a loja de ${l.nome}.`))}">${lcMostraZap(l.whatsapp)}</a>`:''}</li>`).join('');
  avalia(c);dados(c);
  D=[...c.servicos.map(s=>s.servico),'Compra ou venda de usado','Outro problema'];
  // a primeira loja com WhatsApp já vem marcada; a ordem é a do painel
@@ -285,12 +285,16 @@ $('serv').addEventListener('click',e=>{const a=e.target.closest('a');if(a){$('d'
 
 // botões gerais de WhatsApp: perguntam a loja quando há mais de uma com número
 document.addEventListener('click',e=>{const a=e.target.closest('[data-z]');if(!a)return;const L=comZap();if(!L.length)return;e.preventDefault();
- $('esc-l').innerHTML=L.map(l=>`<a target="_blank" rel="noopener" href="${E(link(l,a.dataset.z))}">${E(l.nome)}<small>${lcMostraZap(l.whatsapp)}</small></a>`).join('');$('escolha').showModal()});
+ $('esc-l').innerHTML=L.map(l=>`<a data-k="whatsapp" data-l="${E(l.id)}" target="_blank" rel="noopener" href="${E(link(l,a.dataset.z))}">${E(l.nome)}<small>${lcMostraZap(l.whatsapp)}</small></a>`).join('');$('escolha').showModal()});
 $('esc-f').addEventListener('click',()=>$('escolha').close());
 $('escolha').addEventListener('click',e=>{if(e.target===$('escolha')||e.target.closest('a'))$('escolha').close()});
 // medição: só somas, sem identificar ninguém. Uma visita por sessão; cada orçamento conta uma vez.
 let feitos=[];
-$('enviar').addEventListener('click',()=>{const t=$('msg').textContent;if(!$('enviar').href||feitos.includes(t))return;feitos.push(t);lcConta('orcamento')});
+$('enviar').addEventListener('click',()=>{const t=$('msg').textContent;if(!$('enviar').href||feitos.includes(t))return;feitos.push(t);lcConta('viu');lcConta('comecou');lcConta('orcamento',{l:C.lojas[val('l')].id,s:servico,m:M[val('m')]})});
+const comeca=()=>lcConta('comecou');$('form').addEventListener('input',comeca,{once:true});$('serv').addEventListener('click',e=>{if(e.target.closest('a'))comeca()});
+new IntersectionObserver((v,o)=>{if(v.some(x=>x.isIntersecting)){o.disconnect();lcConta('viu')}},{threshold:.25}).observe($('form'));
+// contatos fora do orçamento: WhatsApp da loja, rota e Instagram
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.id==='enviar')return;if(a.dataset.insta!==undefined)lcConta('contato',{c:'instagram'});else if(a.dataset.k)lcConta('contato',{c:a.dataset.k,l:a.dataset.l})},true);
 $('ano').textContent=Math.max(2026,new Date().getFullYear());
 $('compara').addEventListener('input',e=>$('fone').style.setProperty('--p',e.target.value+'%'));
 

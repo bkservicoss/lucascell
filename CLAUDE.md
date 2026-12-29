@@ -12,7 +12,8 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - `index.html`: página do site. Textos editáveis têm `data-t="chave"`; listas são montadas por `monta()`.
 - `conteudo.js`: `LC_PADRAO` (conteúdo padrão), `lcApi` (funções do banco), fotos e telefone. Usado pelo site e pelo painel.
 - `admin/index.html`: Área do Administrador, pensada primeiro para celular. Menu embaixo no celular e lateral no computador. A prévia é o próprio site num quadro chamado `lcprevia`, que recebe o conteúdo por `postMessage`. O que não foi publicado fica guardado no aparelho.
-- `supabase/001_painel.sql`, `002_usuarios.sql`, `003_mudar_usuario.sql` e `004_visitas.sql`: tabelas e funções `lc_*` no banco da BK (projeto `nmrxdymgxqlgrgeizgso`, esquema `public`).
+- `admin/visitas.js`: tela *Visitas* do painel (`lcVisitas`): quadros fixos, calendário do ano, período de X a Y, diagnóstico, gráficos, planilha, impressão e links de divulgação.
+- `supabase/001_painel.sql`, `002_usuarios.sql`, `003_mudar_usuario.sql`, `004_visitas.sql` e `005_diagnostico.sql`: tabelas e funções `lc_*` no banco da BK (projeto `nmrxdymgxqlgrgeizgso`, esquema `public`).
 - `assets/`: `favicon.png`, `icone-180.png`, `og-lucascell.jpg` (prévia 1200 × 630), `montserrat.woff2` e `montserrat-italico.woff2` (peso 700, só na faixa).
 - `favicon.ico`: ícone da aba, só com as duas ferramentas da logo (chave de fenda e ferro de solda). Ao trocar, aumentar o `?v=` no `index.html` e no `admin/index.html`.
 - `img/`: `logo.png` (branca, fundo transparente) e fotos da loja em **WebP** (qualidade 80). `lcFoto` troca `.jpg` por `.webp`, para conteúdos salvos antes de 29/12/2026.
@@ -34,6 +35,7 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - **Lojas:** cada uma tem o próprio WhatsApp. Jardim Carapina é a prioritária (primeira da lista). Nunca mandar o cliente de uma loja para o número da outra.
 - **Avaliações:** só reais, copiadas do Google, cadastradas em *Avaliações* no painel. Sem nenhuma, a seção fica escondida. Nunca inventar nem somar nota média.
 - **Medição de visitas** (`lcConta` no `conteudo.js`, `lc_contar` e `lc_numeros` no banco, área *Visitas* no painel): só somas por dia, semana, mês, semestre e ano. Nunca guardar IP, nome ou histórico de quem entra. Só conta em `lucascell.com.br`, fora dos aparelhos conectados ao painel e sem robôs.
+- **Diagnóstico das visitas** (`lc_registrar`, `lc_ano` e `lc_relatorio`; tabela `lc_dia`, somas por dia): origem pelo link `?de=canal` (nomes aceitos em `lcOrigem` e em `lc_registrar`; canal novo entra nos dois e em `LC_ORIGENS`), endereço anterior ou aplicativo. Cada etapa (visita, viu, começou, enviou) conta uma vez por visita. Os conselhos só aparecem com 30 visitas ou mais e não citam médias de mercado.
 - **Empresa:** Lucas Cell Reparos e Vendas LTDA - ME, CNPJ 63.205.600/0001-06 (informado pelo dono em 29/12/2026), no rodapé e editável no painel.
 - **Título da aba:** `LucasCell | Conserto de celular em Serra e Vitória`.
 - **Toque e leitura:** links e botões com 44 px de altura ou mais, texto com 14 px ou mais e contraste de 4,5:1.

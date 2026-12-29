@@ -62,13 +62,30 @@ async function lcApi(funcao, dados = {}) {
   if (!r.ok) throw new Error('Sem resposta do servidor. Tente de novo.');
   const t = await r.text(); return t ? JSON.parse(t) : null;
 }
-// Medição de visitas e orçamentos: só no endereço oficial, fora do aparelho de quem usa o painel e sem contar robôs.
-function lcConta(tipo) {
+// Medição: só somas, no endereço oficial, fora do aparelho de quem usa o painel e sem contar robôs. Nada identifica a pessoa.
+// Origem da visita: link com ?de=canal (feito no painel), endereço de onde a pessoa veio ou aplicativo em que o site abriu.
+function lcOrigem() {
+  const q = new URLSearchParams(location.search), de = (q.get('de') || q.get('utm_source') || '').toLowerCase(), a = { ig: 'instagram', fb: 'facebook', wa: 'whatsapp', qr: 'cartao' }, ua = navigator.userAgent;
+  const c = a[de] || de; if (/^(google|instagram|stories|facebook|whatsapp|tiktok|anuncio|cartao|panfleto)$/.test(c)) return c;
+  if (q.has('gclid')) return 'anuncio';
+  let h = ''; try { h = new URL(document.referrer).hostname; } catch { /* sem origem */ }
+  if (/(^|\.)instagram\.com$/.test(h) || /Instagram/.test(ua)) return 'instagram'; if (/(^|\.)(facebook|fb)\.com$/.test(h) || /FBA[NV]/.test(ua)) return 'facebook';
+  if (/(^|\.)tiktok\.com$/.test(h) || /musical_ly|BytedanceWebview/i.test(ua)) return 'tiktok'; if (/(^|\.)(whatsapp\.com|wa\.me)$/.test(h)) return 'whatsapp';
+  if (/(^|\.)google\.(com|[a-z]{2}|com?\.[a-z]{2})$|googlequicksearchbox$/.test(h)) return 'google'; if (/(^|\.)(bing\.com|yahoo\.com|duckduckgo\.com|ecosia\.org|yandex\.\w+)$/.test(h)) return 'busca';
+  return h && !/(^|\.)lucascell\.com\.br$/.test(h) ? 'outro' : 'direto';
+}
+function lcConta(tipo, mais = {}) {
   try {
-    if (!/^(www\.)?lucascell\.com\.br$/.test(location.hostname) || localStorage.getItem('lc_token') || navigator.webdriver || /bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
-    const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }), ultima = localStorage.getItem('lc_visita');
-    if (tipo === 'visita') { if (sessionStorage.getItem('lc_visita')) return; sessionStorage.setItem('lc_visita', 1); localStorage.setItem('lc_visita', hoje); }
-    fetch(`${LC_URL}/rest/v1/rpc/lc_contar`, { method: 'POST', keepalive: true, headers: { apikey: LC_CHAVE, 'Content-Type': 'application/json', 'Content-Profile': 'public' }, body: JSON.stringify({ p_tipo: tipo, p_ultima: /^\d{4}-\d\d-\d\d$/.test(ultima) ? ultima : null }) }).catch(() => {});
+    const ua = navigator.userAgent, s = sessionStorage;
+    if (!/^(www\.)?lucascell\.com\.br$/.test(location.hostname) || localStorage.getItem('lc_token') || navigator.webdriver || /bot|crawl|spider|lighthouse|headless|preview/i.test(ua)) return;
+    const d = { t: tipo, ...mais }, passos = (s.getItem('lc_passos') || '').split(','), novo = !passos.includes(tipo);
+    if (!novo && ['visita', 'viu', 'comecou'].includes(tipo)) return; // cada etapa conta uma vez por visita
+    if (novo) s.setItem('lc_passos', [...passos, tipo].filter(Boolean).join(','));
+    if (tipo === 'visita') { const u = localStorage.getItem('lc_visita'); d.u = /^\d{4}-\d\d-\d\d$/.test(u) ? u : null; localStorage.setItem('lc_visita', new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }));
+      s.setItem('lc_origem', lcOrigem()); d.d = /iPad|Tablet|Android(?!.*Mobile)/i.test(ua) ? 'tablet' : /Mobi/i.test(ua) ? 'celular' : 'computador'; }
+    if (tipo === 'visita' || tipo === 'orcamento') d.o = s.getItem('lc_origem') || 'direto';
+    if (tipo === 'orcamento') d.p = novo;
+    fetch(`${LC_URL}/rest/v1/rpc/lc_registrar`, { method: 'POST', keepalive: true, headers: { apikey: LC_CHAVE, 'Content-Type': 'application/json', 'Content-Profile': 'public' }, body: JSON.stringify({ p: d }) }).catch(() => {});
   } catch { /* sem armazenamento no navegador: não conta */ }
 }
 const lcEsc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
