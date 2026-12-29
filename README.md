@@ -42,6 +42,7 @@ HTML, CSS e JavaScript puros · Cloudflare</p>
 | Dados das lojas para o Google, `robots.txt` e `sitemap.xml` | Pronto |
 | Medição de visitas e orçamentos, sem identificar ninguém (`supabase/004_visitas.sql`) | Pronta |
 | Visitas: calendário do ano, período de X a Y, diagnóstico, origem, etapas do orçamento, horários, planilha, PDF e links de divulgação (`site/admin/visitas.js` e `supabase/005_diagnostico.sql`) | No rascunho, aguardando aprovação |
+| Rodapé em colunas: selo de garantia, ajuda, atendimento, pagamento e entrega, com textos editáveis no painel | No rascunho, aguardando aprovação |
 | Razão social e CNPJ no rodapé | Pronto |
 | Avaliações do Google (seção escondida até haver avaliação no painel) | Aguardando avaliações reais |
 | Prévia do link (tags `og:`/`twitter:` e `site/assets/og-lucascell.jpg`) | Pronta |

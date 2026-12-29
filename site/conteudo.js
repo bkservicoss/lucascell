@@ -26,6 +26,8 @@ const LC_PADRAO = {
     duv_titulo: 'Dúvidas frequentes',
     fim_titulo: 'Seu celular pronto para usar de novo',
     rodape: 'Manutenção de celulares e tablets', empresa: 'Lucas Cell Reparos e Vendas LTDA - ME · CNPJ 63.205.600/0001-06',
+    pe_selo_titulo: 'Conserto com garantia', pe_selo_texto: 'São 3 meses de garantia.', pe_pag: 'Pix, Dinheiro, Débito, Crédito',
+    pe_envio: 'Parcelamos no cartão. Buscamos e entregamos o aparelho, com taxa a consultar no WhatsApp da loja.',
     instagram: 'lucas.cell__',
   },
   lojas: [ // a primeira é a prioritária
