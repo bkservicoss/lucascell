@@ -269,7 +269,7 @@ function dados(c){const S=['domingo','segunda','terca','quarta','quinta','sexta'
 function monta(c){C=c;
  const marca=Math.max(0,val('m'));
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=c.textos[e.dataset.t]??'');
- const em=document.querySelector('[data-t=empresa]');em.textContent=em.textContent.replace(/ - (?=ME\b|EPP\b)/,'\u00a0-\u00a0');
+ const em=document.querySelector('[data-t=empresa]');em.textContent=em.textContent.replace(/ - (?=ME\b|EPP\b)/,'\u00a0-\u2060\u00a0');
  const h=document.querySelector('.hero h1');h.textContent=h.textContent.replace(/([?!.]) +(?=\S)/,'$1\n'); // cada frase do título na própria linha
  document.querySelectorAll('[data-f]').forEach(e=>{const f=c.fotos[e.dataset.f];if(/^db:/.test(f)){e.dataset.foto=f}else if(lcFoto(f))e.src=f.replace(/\.jpg$/,'.webp')});
  const ig=String(c.textos.instagram).replace(/[^\w.]/g,'');document.querySelectorAll('[data-insta]').forEach(a=>{a.href=`https://www.instagram.com/${ig}/`;a.textContent='@'+ig});
