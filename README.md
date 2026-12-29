@@ -39,7 +39,7 @@ HTML, CSS e JavaScript puros · Cloudflare</p>
 |---|---|
 | Página inicial | Pronta |
 | Prévia do link (tags `og:`/`twitter:` e `site/assets/og-lucascell.jpg`) | Pronta |
-| Link **BK Serviços ↗** na barra (computador e celular) | Pronto |
+| Link para a BK Serviços, só no rodapé ("Desenvolvido por") | Pronto |
 | Área do Administrador (`/admin`) | Pronta; tabelas criadas no banco da BK em 28/12/2026 |
 | Domínio | No ar em `lucascell.com.br` e `www` pelo Cloudflare, com HTTPS obrigatório |
 | Edição da prévia pela Área da Equipe | Não incluída por enquanto |
