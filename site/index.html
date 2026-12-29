@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LucasCell</title>
+<title>LucasCell | Conserto de celular em Serra e Vitória</title>
 <meta name="description" content="Conserto de celulares e tablets, acessórios e compra e venda de usados em Jardim Camburi (Vitória) e Jardim Carapina (Serra).">
 <meta name="theme-color" content="#2e3192">
 <link rel="canonical" href="https://lucascell.com.br/">
@@ -79,6 +79,7 @@ nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--noit
 .fone:focus-within{outline:3px solid var(--sol);outline-offset:8px;border-radius:44px}
 .dica{position:absolute;bottom:90px;left:0;right:0;text-align:center;font-weight:600;font-size:15px;pointer-events:none}
 .dica span{background:var(--noite);padding:7px 14px;border-radius:9px}
+@media(max-width:400px){.hero h1{font-size:9.300vw}}
 @media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero .btn{width:100%}}
 .faixa{background:var(--ciano);color:var(--ink);overflow:hidden;position:relative;padding-block:14px;font:italic 700 18px/1.2 Montserrat,Arial,sans-serif}
 .faixa div{display:flex;width:max-content;animation:anda 26s linear infinite}.faixa span{padding-inline:26px;white-space:nowrap}
@@ -216,7 +217,8 @@ footer{background:var(--noite);color:#dbe4ff;font-size:16px;padding-block:44px 9
 <footer><div class="w">
 <a class="marca" href="#topo"><img src="img/logo.png" width="800" height="203" alt="LucasCell"></a>
 <div><p data-t="rodape">Manutenção de celulares e tablets</p><ul class="pe" id="pe-lojas"></ul><p>Instagram <a data-insta href="https://www.instagram.com/lucas.cell__/" target="_blank" rel="noopener">@lucas.cell__</a></p></div>
-<small>Empresa independente. Os nomes das marcas servem apenas para identificar os aparelhos. As fotos do comparador são de aparelhos diferentes.</small>
+<small>Empresa independente. Os nomes das marcas servem apenas para identificar os aparelhos. As fotos do comparador são de aparelhos diferentes. Contamos as visitas sem identificar quem acessa.</small>
+<small data-t="empresa">Lucas Cell Reparos e Vendas LTDA - ME · CNPJ 63.205.600/0001-06</small>
 <p class="direitos"><span>© <span id="ano">2026</span> LucasCell. Todos os direitos reservados.</span> <span class="sep" aria-hidden="true">|</span> <span>Desenvolvido por <a href="https://bkservicoss.com.br/" target="_blank" rel="noopener">BK Serviços &amp; Sistemas</a></span></p>
 </div></footer>
 <dialog id="escolha" aria-labelledby="esc-t"><h2 id="esc-t">Qual loja você quer chamar?</h2><div id="esc-l"></div><button type="button" id="esc-f">Fechar</button></dialog>
@@ -286,6 +288,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-z]');if(!a
  $('esc-l').innerHTML=L.map(l=>`<a target="_blank" rel="noopener" href="${E(link(l,a.dataset.z))}">${E(l.nome)}<small>${lcMostraZap(l.whatsapp)}</small></a>`).join('');$('escolha').showModal()});
 $('esc-f').addEventListener('click',()=>$('escolha').close());
 $('escolha').addEventListener('click',e=>{if(e.target===$('escolha')||e.target.closest('a'))$('escolha').close()});
+// medição: só somas, sem identificar ninguém. Uma visita por sessão; cada orçamento conta uma vez.
+let feitos=[];
+$('enviar').addEventListener('click',()=>{const t=$('msg').textContent;if(!$('enviar').href||feitos.includes(t))return;feitos.push(t);lcConta('orcamento')});
 $('ano').textContent=Math.max(2026,new Date().getFullYear());
 $('compara').addEventListener('input',e=>$('fone').style.setProperty('--p',e.target.value+'%'));
 
@@ -295,7 +300,7 @@ if(window.name==='lcprevia'&&parent!==self){ // dentro do painel: mostra o que e
   for(const [k,v] of Object.entries(e.data.fotos||{}))if(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v))lcGuardadas[k]=v;const y=scrollY;monta(lcJunta(e.data.lcPrevia));scrollTo(0,y)});
  monta(lcJunta(null));parent.postMessage({lcPronta:1},location.origin);
 }else{
- monta(lcJunta(le('lc_site')));
+ monta(lcJunta(le('lc_site')));lcConta('visita');
  lcApi('lc_site').then(d=>{const n=JSON.stringify(d);if(n!==JSON.stringify(le('lc_site')))monta(lcJunta(d));try{localStorage.setItem('lc_site',n)}catch{}}).catch(()=>{});
 }
 }

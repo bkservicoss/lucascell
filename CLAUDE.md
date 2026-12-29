@@ -12,7 +12,7 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - `index.html`: página do site. Textos editáveis têm `data-t="chave"`; listas são montadas por `monta()`.
 - `conteudo.js`: `LC_PADRAO` (conteúdo padrão), `lcApi` (funções do banco), fotos e telefone. Usado pelo site e pelo painel.
 - `admin/index.html`: Área do Administrador, pensada primeiro para celular. Menu embaixo no celular e lateral no computador. A prévia é o próprio site num quadro chamado `lcprevia`, que recebe o conteúdo por `postMessage`. O que não foi publicado fica guardado no aparelho.
-- `supabase/001_painel.sql`, `002_usuarios.sql` e `003_mudar_usuario.sql`: tabelas e funções `lc_*` no banco da BK (projeto `nmrxdymgxqlgrgeizgso`, esquema `public`).
+- `supabase/001_painel.sql`, `002_usuarios.sql`, `003_mudar_usuario.sql` e `004_visitas.sql`: tabelas e funções `lc_*` no banco da BK (projeto `nmrxdymgxqlgrgeizgso`, esquema `public`).
 - `assets/`: `favicon.png`, `icone-180.png`, `og-lucascell.jpg` (prévia 1200 × 630), `montserrat.woff2` e `montserrat-italico.woff2` (peso 700, só na faixa).
 - `favicon.ico`: ícone da aba, só com as duas ferramentas da logo (chave de fenda e ferro de solda). Ao trocar, aumentar o `?v=` no `index.html` e no `admin/index.html`.
 - `img/`: `logo.png` (branca, fundo transparente) e fotos da loja em **WebP** (qualidade 80). `lcFoto` troca `.jpg` por `.webp`, para conteúdos salvos antes de 29/12/2026.
@@ -33,6 +33,9 @@ Site da **LucasCell**, assistência técnica de celulares e tablets com lojas em
 - **Painel sem botão no site:** o acesso é só por `/admin`. Administradores principais `admin` (dono) e `iranlopes` (mesmas permissões): só eles criam, removem e geram links para outros usuários, que editam o site mas não mexem nos acessos. Primeiro acesso por link de uso único. O do dono (criado como `admin01`) é o **superadministrador** (coluna `super`): ninguém além dele troca o usuário, gera link ou remove esse acesso. Só os principais trocam nomes de usuário, então não fixar logins no código; usar as colunas `super` e `principal`.
 - **Lojas:** cada uma tem o próprio WhatsApp. Jardim Carapina é a prioritária (primeira da lista). Nunca mandar o cliente de uma loja para o número da outra.
 - **Avaliações:** só reais, copiadas do Google, cadastradas em *Avaliações* no painel. Sem nenhuma, a seção fica escondida. Nunca inventar nem somar nota média.
+- **Medição de visitas** (`lcConta` no `conteudo.js`, `lc_contar` e `lc_numeros` no banco, área *Visitas* no painel): só somas por dia, semana, mês, semestre e ano. Nunca guardar IP, nome ou histórico de quem entra. Só conta em `lucascell.com.br`, fora dos aparelhos conectados ao painel e sem robôs.
+- **Empresa:** Lucas Cell Reparos e Vendas LTDA - ME, CNPJ 63.205.600/0001-06 (informado pelo dono em 29/12/2026), no rodapé e editável no painel.
+- **Título da aba:** `LucasCell | Conserto de celular em Serra e Vitória`.
 - **Toque e leitura:** links e botões com 44 px de altura ou mais, texto com 14 px ou mais e contraste de 4,5:1.
 - Texto novo no site: criar a chave em `LC_PADRAO.textos`, o `data-t` no `index.html` e o rótulo em `ROT` no painel. Tudo que vem do banco passa por `lcEsc` ou `textContent`.
 - Tabelas `lc_*` com RLS e sem acesso direto; mudança no banco vira novo arquivo em `supabase/`. As chamadas levam `Content-Profile: public`, porque esse não é o esquema padrão da API.

@@ -25,7 +25,7 @@ const LC_PADRAO = {
     lojas_titulo: 'Escolha a loja mais perto de você',
     duv_titulo: 'Dúvidas frequentes',
     fim_titulo: 'Seu celular pronto para usar de novo',
-    rodape: 'Manutenção de celulares e tablets',
+    rodape: 'Manutenção de celulares e tablets', empresa: 'Lucas Cell Reparos e Vendas LTDA - ME · CNPJ 63.205.600/0001-06',
     instagram: 'lucas.cell__',
   },
   lojas: [ // a primeira é a prioritária
@@ -61,6 +61,15 @@ async function lcApi(funcao, dados = {}) {
   const r = await fetch(`${LC_URL}/rest/v1/rpc/${funcao}`, { method: 'POST', headers: { apikey: LC_CHAVE, 'Content-Type': 'application/json', 'Content-Profile': 'public' }, body: JSON.stringify(dados), signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error('Sem resposta do servidor. Tente de novo.');
   const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+// Medição de visitas e orçamentos: só no endereço oficial, fora do aparelho de quem usa o painel e sem contar robôs.
+function lcConta(tipo) {
+  try {
+    if (!/^(www\.)?lucascell\.com\.br$/.test(location.hostname) || localStorage.getItem('lc_token') || navigator.webdriver || /bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
+    const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }), ultima = localStorage.getItem('lc_visita');
+    if (tipo === 'visita') { if (sessionStorage.getItem('lc_visita')) return; sessionStorage.setItem('lc_visita', 1); localStorage.setItem('lc_visita', hoje); }
+    fetch(`${LC_URL}/rest/v1/rpc/lc_contar`, { method: 'POST', keepalive: true, headers: { apikey: LC_CHAVE, 'Content-Type': 'application/json', 'Content-Profile': 'public' }, body: JSON.stringify({ p_tipo: tipo, p_ultima: /^\d{4}-\d\d-\d\d$/.test(ultima) ? ultima : null }) }).catch(() => {});
+  } catch { /* sem armazenamento no navegador: não conta */ }
 }
 const lcEsc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // Fotos: "img/arquivo.webp" (do site; .jpg de versões antigas vira .webp) ou "db:<id>" (enviada pelo painel).
