@@ -79,7 +79,7 @@ O conteúdo é editado em **lucascell.com.br/admin** (sem botão no site). O pai
 | Onde fica | O quê |
 |---|---|
 | `site/conteudo.js` | Conteúdo padrão (vale até a primeira publicação no painel e se o banco estiver fora do ar) |
-| Banco da BK, tabelas `lc_*` | Conteúdo publicado, versões, fotos e administradores (`supabase/001_painel.sql` e `002_usuarios.sql`) |
+| Banco da BK, tabelas `lc_*` | Conteúdo publicado, versões, fotos e administradores (`supabase/001_painel.sql`, `002_usuarios.sql` e `003_mudar_usuario.sql`). O superadministrador e os administradores principais trocam nomes de usuário em *Acesso*; ninguém além do superadministrador mexe no acesso dele |
 | `site/index.html` | Prévia do link do WhatsApp (tags `og:`), que não é editada pelo painel |
 
 ## 5. Estrutura do repositório
