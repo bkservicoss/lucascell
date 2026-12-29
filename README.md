@@ -41,7 +41,7 @@ HTML, CSS e JavaScript puros · Cloudflare</p>
 | Prévia do link (tags `og:`/`twitter:` e `site/assets/og-lucascell.jpg`) | Pronta |
 | Link **BK Serviços ↗** na barra (computador e celular) | Pronto |
 | Área do Administrador (`/admin`) | Pronta; tabelas criadas no banco da BK em 28/12/2026 |
-| Domínio | Contratado; falta conferir o DNS |
+| Domínio | No ar em `lucascell.com.br` e `www` pelo Cloudflare, com HTTPS obrigatório |
 | Edição da prévia pela Área da Equipe | Não incluída por enquanto |
 
 ## 3. Seções da página
@@ -114,7 +114,7 @@ lucascell/
 ## 7. Pendências
 
 - [x] Conectar o repositório ao Cloudflare (Workers, arquivos estáticos da pasta `site`)
-- [ ] Trocar os servidores DNS do domínio no Registro.br pelos do Cloudflare
+- [x] Trocar os servidores DNS no Registro.br e ligar `lucascell.com.br` e `www` ao Cloudflare
 - [ ] Desligar o GitHub Pages e deixar o repositório privado
 - [ ] Incluir as avaliações reais do Google
 - [ ] Trocar a logo e as fotos pelas originais em alta qualidade
